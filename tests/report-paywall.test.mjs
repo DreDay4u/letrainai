@@ -149,7 +149,7 @@ const fullResult = {
     payload,
     secret: "whsec_paywall_unit",
   });
-  let ok = true;
+  let ok;
   try {
     const event = payments.verifyWebhookEvent(payload, goodHeader);
     ok = event.type === "checkout.session.completed";

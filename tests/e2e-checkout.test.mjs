@@ -64,7 +64,7 @@ const answers = {
 }
 
 /* 3. checkout session created */
-let checkoutUrl = "";
+let checkoutUrl;
 {
   const res = await fetch(`${BASE}/api/checkout`, {
     method: "POST",

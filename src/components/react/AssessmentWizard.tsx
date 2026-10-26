@@ -407,7 +407,7 @@ function StepForm({
   onNext: () => void;
   onBack: () => void;
   onSubmit: () => void;
-  onEmailCapture: (e: React.FormEvent) => void;
+  onEmailCapture: (_e: React.FormEvent) => void;
 }) {
   return (
     <form
@@ -649,7 +649,7 @@ function RadioGroup({
   name: string;
   options: ReadonlyArray<{ value: string; label: string }>;
   value: string;
-  onChange: (value: string) => void;
+  onChange: (_value: string) => void;
 }) {
   return (
     <div className="space-y-3">
@@ -686,7 +686,7 @@ function CheckboxGroup({
   name: string;
   options: ReadonlyArray<{ value: string; label: string }>;
   selected: string[];
-  onChange: (values: string[]) => void;
+  onChange: (_values: string[]) => void;
 }) {
   const toggle = (value: string) => {
     onChange(
@@ -793,7 +793,7 @@ function ResultsView({
   result: AssessmentResult;
   sessionId: string;
   answers: AssessmentAnswers;
-  onCheckout: (tier: Tier) => void;
+  onCheckout: (_tier: Tier) => void;
   checkoutPending: Tier | null;
   checkoutError: string;
 }) {

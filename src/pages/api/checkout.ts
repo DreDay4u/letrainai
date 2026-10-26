@@ -39,8 +39,8 @@ export const POST: APIRoute = async ({ request }) => {
       "application/x-www-form-urlencoded"
     );
 
-  let sessionId = "";
-  let tier = "";
+  let sessionId: string;
+  let tier: string;
   if (isForm) {
     const params = new URLSearchParams(await request.text());
     sessionId = (params.get("session_id") ?? "").trim();

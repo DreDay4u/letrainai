@@ -319,7 +319,7 @@ function Step1({
   onChange,
 }: {
   service: string;
-  onChange: (value: string) => void;
+  onChange: (_value: string) => void;
 }) {
   return (
     <fieldset>
@@ -366,7 +366,7 @@ function Step2({
   industry: string;
   companySize: string;
   errors: Record<string, string>;
-  onChange: (field: keyof FormState, value: string) => void;
+  onChange: (_field: keyof FormState, _value: string) => void;
 }) {
   return (
     <fieldset>
@@ -434,7 +434,7 @@ function Step3({
   preferredTime: string;
   message: string;
   errors: Record<string, string>;
-  onChange: (field: keyof FormState, value: string) => void;
+  onChange: (_field: keyof FormState, _value: string) => void;
 }) {
   return (
     <fieldset>
