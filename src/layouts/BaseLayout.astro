@@ -12,7 +12,7 @@ interface Props {
 
 const { title, description = 'AI consulting for businesses that take AI seriously. We build custom AI automation systems, AI-enhanced websites, and workflow optimization.', canonical, noindex = false } = Astro.props;
 const siteUrl = 'https://letrainai.com';
-const canonicalUrl = canonical ?? new URL(Astro.url.pathname, siteUrl).href;
+const canonicalUrl = canonical ?? new URL(Astro.url.pathname.replace(/(.+)\/$/, '$1'), siteUrl).href;
 ---
 
 <!doctype html>
