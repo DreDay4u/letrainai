@@ -1,7 +1,7 @@
 ---
 export const prerender = true;
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Section from '../components/Section.astro';
+import ClosingCta from '../components/ClosingCta.astro';
 
 const faqGroups = [
   {
@@ -25,8 +25,8 @@ const faqGroups = [
 ---
 
 <BaseLayout
-  title="FAQ — LeTrainAI"
-  description="Common questions about AI consulting, implementation timelines, pricing, and what it's like to work with LeTrainAI."
+  title="Questions — LeTrain AI"
+  description="Straight answers about LeTrain AI's missed-call replies, follow-up, your data and cancelling."
 >
   <script is:inline type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
@@ -39,56 +39,18 @@ const faqGroups = [
       }))
     ),
   })} />
-  <main>
-    {/* Header */}
-    <Section maxWidth="narrow" class="pb-8">
-      <h1 class="font-serif text-4xl leading-tight text-ink sm:text-5xl">
-        What You Actually Need to Know About AI for Your Business
-      </h1>
-      <p class="mt-6 text-lg text-muted leading-relaxed">
-        No hype. No jargon. Straight answers.
-      </p>
-    </Section>
-
-    {/* FAQ accordion groups */}
-    <Section maxWidth="narrow" class="border-t border-hairline pt-12">
-      <div class="space-y-16">
-        {faqGroups.map((group) => (
-          <div>
-            <h2 class="font-serif text-xl text-muted mb-6">{group.title}</h2>
-            <div class="border-t border-hairline">
-              {group.items.map((item) => (
-                <details class="border-b border-hairline">
-                  <summary class="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
-                    <span class="font-medium text-ink text-lg">{item.q}</span>
-                    <svg class="h-5 w-5 shrink-0 text-muted transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </summary>
-                  <div class="grid transition-all duration-200 ease-in-out pb-5">
-                    <div class="overflow-hidden">
-                      <p class="leading-relaxed pr-8 text-body">{item.a}</p>
-                    </div>
-                  </div>
-                </details>
-              ))}
-            </div>
-          </div>
-        ))}
+  <section class="wrap max-w-3xl! pt-12 sm:pt-20">
+    <h1 class="text-hero font-extrabold">Fair questions</h1>
+    {faqGroups.map((group) => (
+      <div class="mt-12">
+        <h2 class="mb-5 text-2xl font-bold">{group.title}</h2>
+        <div class="space-y-3">
+          {group.items.map((item) => (
+            <details class="slab faq"><summary>{item.q}</summary><p>{item.a}</p></details>
+          ))}
+        </div>
       </div>
-    </Section>
-
-    {/* CTA */}
-    <Section class="bg-surface">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
-        <p class="font-serif text-2xl text-ink leading-snug">
-          Still have questions? Start with a free AI assessment.
-        </p>
-        <a
-          href="/assessment"
-          class="inline-flex items-center whitespace-nowrap text-accent font-medium text-lg hover:underline shrink-0"
-        >
-          Start my assessment →
-        </a>
-      </div>
-    </Section>
-  </main>
+    ))}
+  </section>
+  <ClosingCta />
 </BaseLayout>
