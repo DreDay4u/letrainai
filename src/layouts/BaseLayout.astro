@@ -13,7 +13,7 @@ interface Props {
 
 const { title, description = 'LeTrain builds the production and automation systems that help a business scale.', canonical, noindex = false } = Astro.props;
 const siteUrl = 'https://letrainai.com';
-const showSticky = /^\/($|services|how-it-works|trust|faq|about)/.test(Astro.url.pathname);
+const showSticky = /^\/($|services|capabilities|work|how-it-works|trust|faq|about)/.test(Astro.url.pathname);
 const canonicalUrl = canonical ?? new URL(Astro.url.pathname.replace(/(.+)\/$/, '$1'), siteUrl).href;
 ---
 
@@ -70,6 +70,9 @@ const canonicalUrl = canonical ?? new URL(Astro.url.pathname.replace(/(.+)\/$/, 
         <a href={SITE.cta.href} data-cta="sticky-test" class="btn w-full">{SITE.cta.label}</a>
       </div>
     )}
+    <script>
+      import '../scripts/motion';
+    </script>
     <script>
       // Show the phone CTA only once the first screen's own button is gone.
       const bar = document.querySelector<HTMLElement>('[data-sticky]');

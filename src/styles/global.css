@@ -215,3 +215,44 @@ main .rounded-lg.border-2.border-accent.bg-surface { background: var(--color-rai
 .nav-link:hover::after, .nav-link[aria-current]::after { scale: 1 1; }
 .nav-link[aria-current] { color: var(--color-ink); }
 main [id] { scroll-margin-top: 6rem; }
+
+/* ── Motion (driven by src/scripts/motion.ts) ── */
+@view-transition { navigation: auto; }
+
+.progress { position: fixed; inset: 0 0 auto; height: 3px; z-index: 55; background: var(--color-brand-700); transform-origin: left; scale: 0 1; }
+
+.rv { opacity: 0; translate: 0 28px; transition: opacity .7s var(--ease-premium), translate .7s var(--ease-premium); transition-delay: calc(var(--i, 0) * 90ms); }
+.rv-in, .rv:focus-within { opacity: 1; translate: 0 0; }
+
+.hero-column { animation: build .9s var(--ease-premium) backwards; animation-delay: calc(var(--n) * 140ms); }
+@keyframes build { from { clip-path: inset(var(--base) 0 0 0); translate: 0 14px; } to { clip-path: inset(0 0 0 0); translate: 0 0; } }
+
+/* System flow: a column on small screens, a held horizontal line on large ones. */
+.flow-line { position: relative; }
+.flow-track { position: absolute; left: 1.625rem; top: 2rem; bottom: 2rem; width: .75rem; overflow: hidden; }
+.flow-fill { position: absolute; inset: 0; background: var(--color-brand-700); transform-origin: top; scale: 1 var(--p, 1); }
+.flow-stages { position: relative; display: grid; gap: 2.25rem; }
+.flow-stage { display: grid; grid-template-columns: 4rem 1fr; gap: 1.25rem; align-items: center; }
+.flow-node { display: flex; width: 4rem; height: 4rem; align-items: center; justify-content: center; border-radius: 999px; background: var(--color-raised); color: var(--color-muted); box-shadow: var(--shadow-card); transition: background-color .35s, color .35s, scale .45s var(--ease-premium), box-shadow .35s; }
+.flow-stage[data-on] .flow-node { background: var(--color-brand-700); color: #fff; scale: 1.08; box-shadow: var(--shadow-lift); }
+@media (min-width: 1024px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  .flow { height: 220vh; }
+  .flow-pin { position: sticky; top: 5rem; height: calc(100vh - 5rem); display: flex; flex-direction: column; justify-content: center; padding-block: 0 3rem; }
+}
+@media (min-width: 1024px) {
+  .flow-track { left: 10%; right: 10%; top: 1.625rem; bottom: auto; width: auto; height: .75rem; }
+  .flow-fill { transform-origin: left; scale: var(--p, 1) 1; }
+  .flow-stages { grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+  .flow-stage { grid-template-columns: 1fr; justify-items: center; align-content: start; text-align: center; }
+}
+
+/* Engagement steps: each rule draws as the step is reached. */
+.step { position: relative; padding-top: 1.35rem; }
+.step::before, .step::after { content: ""; position: absolute; inset: 0 0 auto; height: 3px; border-radius: 3px; }
+.step::before { background: var(--color-hairline); }
+.step::after { background: var(--color-brand-700); transform-origin: left; transition: scale .6s var(--ease-premium); }
+[data-scrub] .step:not([data-on])::after { scale: 0 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-column, .flow-node { animation: none; transition: none; }
+}

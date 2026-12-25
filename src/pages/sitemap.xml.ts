@@ -7,7 +7,7 @@ export const prerender = true;
 export const GET: APIRoute = async () => {
   const baseUrl = 'https://letrainai.com';
   const staticRoutes = [
-    '/', '/consultation', '/test', '/how-it-works', '/services', '/trust', '/about', '/assessment',
+    '/', '/consultation', '/capabilities', '/test', '/how-it-works', '/services', '/trust', '/about', '/assessment',
     '/faq', '/blog', '/case-studies', '/pricing', '/sample-report',
   ];
   const posts = await getCollection('posts');

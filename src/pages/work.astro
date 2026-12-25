@@ -1,0 +1,29 @@
+---
+export const prerender = true;
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ClosingCta from '../components/ClosingCta.astro';
+
+const parts = [
+  ['The situation', 'The business, and where work was slowing or being lost.'],
+  ['What we built', 'The system, in plain terms, and the tools it runs on.'],
+  ['What changed', 'The figures agreed at the start, before and after.'],
+  ['In their words', 'A short statement from the owner, published with permission.'],
+];
+---
+
+<BaseLayout title="Work — LeTrain AI" description="How LeTrain presents client work." noindex>
+  <section class="wrap pt-12 sm:pt-20">
+    <h1 class="max-w-3xl text-hero">How we will show our work.</h1>
+    <p class="mt-6 max-w-xl text-xl">No client studies are published here yet. When they are, each will answer the same four questions.</p>
+  </section>
+  <section class="wrap grid gap-8 py-14 sm:grid-cols-2" data-stagger>
+    {parts.map(([title, text]) => (
+      <div class="slab p-7 sm:p-10">
+        <h2 class="text-3xl">{title}</h2>
+        <p class="mt-3">{text}</p>
+        <div class="well mt-8 h-28" aria-hidden="true"></div>
+      </div>
+    ))}
+  </section>
+  <ClosingCta />
+</BaseLayout>

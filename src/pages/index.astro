@@ -2,6 +2,8 @@
 export const prerender = true;
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Offerings from '../components/Offerings.astro';
+import HeroBuild from '../components/HeroBuild.astro';
+import SystemFlow from '../components/SystemFlow.astro';
 import Calculator from '../components/Calculator.astro';
 import ClosingCta from '../components/ClosingCta.astro';
 import { SITE, PRACTICES, STEPS } from '../config/site';
@@ -25,10 +27,10 @@ const questions = [
       </p>
       <div class="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
         <a href={SITE.cta.href} data-cta="hero-consultation" class="btn">{SITE.cta.label}</a>
-        <a href="#capabilities" data-cta="hero-capabilities" class="link">What we do</a>
+        <a href="/capabilities" data-cta="hero-capabilities" class="link">What we do</a>
       </div>
     </div>
-    <img src="/art/colonnade.webp" srcset="/art/colonnade-700.webp 700w, /art/colonnade.webp 1300w" sizes="(min-width: 1024px) 580px, 92vw" width="1300" height="911" fetchpriority="high" class="w-full drop-shadow-[14px_22px_24px_rgb(120_136_152/0.45)]" alt="Five stone columns rising in height on a plinth, the tallest in emerald." />
+    <HeroBuild />
   </section>
 
   <!-- Capabilities -->
@@ -50,6 +52,8 @@ const questions = [
     </div>
   </section>
 
+  <SystemFlow />
+
   <!-- Offerings, one file each in src/content/services -->
   <section id="offerings" class="wrap py-16 sm:py-24">
     <h2 class="mb-4 text-display">Ready-built offerings</h2>
@@ -58,11 +62,11 @@ const questions = [
   </section>
 
   <!-- Approach: a real sequence, so it is numbered -->
-  <section id="approach" class="wrap py-16 sm:py-24">
+  <section id="approach" class="wrap py-16 sm:py-24" data-scrub>
     <h2 class="text-display">How an engagement runs</h2>
     <ol class="mt-12 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
       {STEPS.map((s, i) => (
-        <li class="border-t-2 border-brand-700 pt-5">
+        <li class="step" data-at={(i + 0.5) / STEPS.length}>
           <span class="font-serif text-2xl text-brand-700" aria-hidden="true">{['I', 'II', 'III', 'IV'][i]}</span>
           <h3 class="mt-2 text-2xl">{s.title}</h3>
           <p class="mt-3">{s.text}</p>

@@ -16,7 +16,7 @@ const you = [
   <section class="wrap max-w-4xl! pt-12 sm:pt-20">
     <h1 class="text-hero">Assess, design, build, operate.</h1>
     <p class="mt-6 max-w-lg text-xl">Every engagement runs in this order, and you approve before anything goes live.</p>
-    <ol class="mt-14 space-y-6">
+    <ol class="mt-14 space-y-6" data-stagger>
       {STEPS.map((s, i) => (
         <li class="slab grid gap-4 p-7 sm:grid-cols-[4rem_1fr] sm:p-10">
           <span class="font-serif text-3xl text-brand-700" aria-hidden="true">{['I', 'II', 'III', 'IV'][i]}</span>

@@ -3,7 +3,7 @@ import { getServices } from '../lib/services';
 const services = await getServices();
 ---
 
-<ul class="border-t border-hairline">
+<ul class="border-t border-hairline" data-stagger>
   {services.map((s) => (
     <li class="border-b border-hairline">
       <a href={`/services/${s.id}`} data-cta={`offering-${s.id}`} class="group grid gap-2 rounded-md px-2 py-8 transition-shadow duration-300 hover:shadow-card sm:px-5 md:grid-cols-[1fr_1.3fr_auto] md:items-baseline md:gap-8">

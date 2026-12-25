@@ -1,0 +1,15 @@
+---
+// The colonnade, rendered in layers so the columns rise one after another on load.
+// `top` is where each column's base sits, as a share of the artwork's height.
+const columns = [
+  { n: 5, base: 67.9 }, { n: 4, base: 72.5 }, { n: 3, base: 77.1 }, { n: 2, base: 81.7 }, { n: 1, base: 86.3 },
+];
+const sizes = '(min-width: 1024px) 580px, 92vw';
+---
+
+<div class="hero-build relative drop-shadow-[14px_22px_24px_rgb(120_136_152/0.45)]" role="img" aria-label="Five stone columns rising in height on a plinth, the tallest in emerald.">
+  <img src="/art/column-0.webp" srcset="/art/column-0-700.webp 700w, /art/column-0.webp 1300w" sizes={sizes} width="1300" height="911" fetchpriority="high" class="w-full" alt="" />
+  {columns.map(({ n, base }) => (
+    <img src={`/art/column-${n}.webp`} srcset={`/art/column-${n}-700.webp 700w, /art/column-${n}.webp 1300w`} sizes={sizes} width="1300" height="911" class="hero-column absolute inset-0 w-full" style={`--n:${n};--base:${base}%`} alt="" />
+  ))}
+</div>
