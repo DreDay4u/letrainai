@@ -10,6 +10,7 @@ import {
   validateContactPayload,
 } from "@/lib/contact";
 import { trackEvent } from "@/lib/analytics";
+import { sendLeadAlert } from "@/lib/lead-alert";
 import { getClientIp } from "@/lib/client-ip";
 
 /**
@@ -17,7 +18,7 @@ import { getClientIp } from "@/lib/client-ip";
  *
  * `contact` is a thin wrapper around src/lib/contact.ts (framework-free
  * logic, unit-testable). Legacy route semantics preserved: rate limit ->
- * validate -> persist (failure is reported) -> best-effort analytics.
+ * validate -> persist + email alert (failure of both is reported) -> best-effort analytics.
  * The user never sees a stack trace.
  *
  * Turnstile: DEFERRED (locked decision — limiter labeled TRANSITIONAL).
@@ -44,10 +45,13 @@ export const server = {
         });
       }
 
-      // A lead we did not store is a lead we lost, and nothing else records
-      // it. Say so, so the visitor can email instead of waiting on us.
-      const { insertedId } = await persistContactLead(validation.lead);
-      if (!insertedId) {
+      // Store it and email it. Only if both fail is the lead lost, and then
+      // the visitor is told, so they can email instead of waiting on us.
+      const [{ insertedId }, alerted] = await Promise.all([
+        persistContactLead(validation.lead),
+        sendLeadAlert(validation.lead),
+      ]);
+      if (!insertedId && !alerted) {
         throw new ActionError({
           code: "INTERNAL_SERVER_ERROR",
           message: CONTACT_FAILED_MESSAGE,

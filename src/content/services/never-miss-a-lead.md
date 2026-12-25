@@ -1,6 +1,6 @@
 ---
 name: Never Miss a Lead
-summary: Missed calls and web forms get an instant text reply, follow-up and a booking link, set up and run for you.
+summary: Missed calls and web forms get an automatic text reply, follow-up and a booking link, set up and run for you.
 order: 1
 art: reply
 problem: You're on a job and can't pick up. That caller usually tries the next company.

@@ -11,7 +11,7 @@ interface Props {
   noindex?: boolean;
 }
 
-const { title, description = 'LeTrain AI sets up and runs instant replies, follow-up and booking for local service businesses.', canonical, noindex = false } = Astro.props;
+const { title, description = 'LeTrain AI sets up and runs automatic replies, follow-up and booking for local service businesses.', canonical, noindex = false } = Astro.props;
 const siteUrl = 'https://letrainai.com';
 const showSticky = /^\/($|services|how-it-works|trust|faq)/.test(Astro.url.pathname);
 const canonicalUrl = canonical ?? new URL(Astro.url.pathname.replace(/(.+)\/$/, '$1'), siteUrl).href;
