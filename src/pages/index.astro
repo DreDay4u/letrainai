@@ -7,6 +7,7 @@ import SystemFlow from '../components/SystemFlow.astro';
 import Calculator from '../components/Calculator.astro';
 import ClosingCta from '../components/ClosingCta.astro';
 import { SITE, PRACTICES, STEPS } from '../config/site';
+import { WORK } from '../config/work';
 
 const questions = [
   ['What kind of business do you work with?', 'Owner-led and growing businesses where manual work is starting to limit how much they can take on.'],
@@ -73,6 +74,24 @@ const questions = [
         </li>
       ))}
     </ol>
+  </section>
+
+  <section id="work" class="wrap py-16 sm:py-24">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <h2 class="text-display">Selected work</h2>
+      <a href="/work" class="link">See all work</a>
+    </div>
+    <ul class="mt-12 grid gap-8 md:grid-cols-3" data-stagger>
+      {WORK.map((w) => (
+        <li>
+          <a href={`/work#${w.slug}`} class="slab block h-full p-3 transition-shadow duration-300 hover:shadow-lift" data-cta={`home-work-${w.slug}`}>
+            <img src={`/work/${w.slug}.webp`} width="1006" height="679" loading="lazy" class="w-full rounded-lg" alt="" />
+            <h3 class="mt-4 px-2 text-2xl">{w.name}</h3>
+            <p class="mt-1 px-2 pb-2">{w.field}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
   </section>
 
   <!-- Cost of manual work -->
