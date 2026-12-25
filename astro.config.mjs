@@ -11,6 +11,7 @@ export default defineConfig({
   // No sessions/cookies anywhere on this site — skip the session machinery
   // for a smaller SSR cold start (Astro 7.2+).
   session: false,
+  redirects: { '/process': '/how-it-works', '/contact': '/consultation' },
   compressHTML: true, // deviation: 7.2.4 union is boolean | "jsx" — "astro" not accepted
   server: {
     host: '0.0.0.0',

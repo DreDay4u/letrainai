@@ -1,0 +1,92 @@
+---
+export const prerender = true;
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout title="Free Lead Response Test — LeTrain AI" description="Ask us to test how your business answers a missed call or web form, and see what a customer gets back.">
+  <section class="wrap grid items-start gap-12 py-12 sm:py-20 lg:grid-cols-[1fr_1.1fr]">
+    <div>
+      <h1 class="text-hero font-medium">Free Lead Response Test</h1>
+      <p class="mt-6 max-w-lg text-xl">We contact your business the way a customer would, then show you what happened.</p>
+      <ul class="mt-8 space-y-3 text-lg">
+        <li>Did anyone pick up?</li>
+        <li>If not, what did the caller hear or get back?</li>
+        <li>How long did a reply take?</li>
+      </ul>
+    </div>
+
+    <form id="test-form" class="slab space-y-5 p-6 sm:p-10">
+      <div class="grid gap-5 sm:grid-cols-2">
+        <label class="block"><span class="mb-1.5 block font-semibold text-ink">Your name</span><input class="field" name="name" required autocomplete="name" /></label>
+        <label class="block"><span class="mb-1.5 block font-semibold text-ink">Business</span><input class="field" name="business" required autocomplete="organization" /></label>
+        <label class="block"><span class="mb-1.5 block font-semibold text-ink">Email</span><input class="field" name="email" type="email" required autocomplete="email" /></label>
+        <label class="block"><span class="mb-1.5 block font-semibold text-ink">Business phone to test</span><input class="field" name="phone" type="tel" required autocomplete="tel" /></label>
+        <label class="block"><span class="mb-1.5 block font-semibold text-ink">Website <span class="font-normal">(optional)</span></span><input class="field" name="website" inputmode="url" autocomplete="url" /></label>
+        <label class="block"><span class="mb-1.5 block font-semibold text-ink">Trade</span>
+          <select class="field" name="trade" required>
+            <option value="">Choose one</option>
+            <option>HVAC</option><option>Electrical</option><option>Garage door</option><option>Plumbing</option><option>Roofing</option><option>Something else</option>
+          </select>
+        </label>
+      </div>
+      <label class="flex gap-3">
+        <input type="checkbox" name="consent" required class="mt-1 size-5 shrink-0 accent-brand-700" />
+        <span>I’m allowed to ask for this, and I agree that LeTrain AI may place a test call, send a test message to this business and reply to me.</span>
+      </label>
+      <p id="test-error" role="alert" class="font-semibold text-destructive" hidden></p>
+      <button type="submit" class="btn w-full">Request my test</button>
+      <p class="text-sm">We use these details only for the test and our reply. <a href="/privacy" class="underline underline-offset-4">Privacy</a></p>
+    </form>
+
+    <div id="test-done" class="slab p-10" tabindex="-1" hidden>
+      <h2 class="text-3xl font-medium">Request received.</h2>
+      <p class="mt-4 text-lg">We’ll email you to arrange the test. Questions? <a class="link" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      <a href="/how-it-works" class="btn btn-soft mt-8">See how setup works</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { actions } from 'astro:actions';
+  import { track } from '@/lib/analytics/client';
+
+  const form = document.querySelector<HTMLFormElement>('#test-form')!;
+  const error = document.querySelector<HTMLElement>('#test-error')!;
+  const done = document.querySelector<HTMLElement>('#test-done')!;
+  const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+  form.addEventListener('input', () => track('contact_start', { source: 'lead-response-test' }), { once: true });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    error.hidden = true;
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    const fail = 'That didn’t send. Please try again, or email hello@letrainai.com.';
+    try {
+      const res = await actions.contact({
+        name: f.name,
+        email: f.email,
+        phone: f.phone,
+        industry: f.trade,
+        service: 'Free Lead Response Test',
+        message: `Business: ${f.business}\nWebsite: ${f.website || 'none given'}\nConsent to test call and reply: yes`,
+      });
+      if (res.error) {
+        error.textContent = res.error.message || fail;
+        error.hidden = false;
+        return;
+      }
+      form.hidden = true;
+      done.hidden = false;
+      done.focus();
+    } catch {
+      error.textContent = fail;
+      error.hidden = false;
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Request my test';
+    }
+  });
+</script>

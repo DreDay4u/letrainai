@@ -297,9 +297,6 @@ export default function AssessmentWizard() {
       {/* Header */}
       <div className="px-6 py-16 sm:py-24 pb-10 sm:pb-14 pt-24 sm:pt-32"><div className="mx-auto w-full max-w-3xl">
         <div className="border-b border-hairline pb-12">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted mb-6">
-            Free AI Assessment
-          </p>
           <h1 className="font-serif text-4xl sm:text-5xl text-ink leading-[1.05] max-w-2xl">
             Discover Your Business&apos;s AI Opportunity in 3 Minutes
           </h1>

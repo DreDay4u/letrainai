@@ -1,0 +1,17 @@
+---
+import { SITE } from '../config/site';
+interface Props { title?: string }
+const { title = 'Bring us the part of your business that won’t scale.' } = Astro.props;
+---
+
+<section class="wrap py-20 sm:py-28">
+  <div class="slab slab-brand grid items-end gap-8 px-6 py-12 sm:px-14 sm:py-16 lg:grid-cols-[1.6fr_1fr]">
+    <div>
+      <h2 class="max-w-xl text-display">{title}</h2>
+      <p class="mt-5 max-w-lg text-lg">A first conversation about how work moves today, what is slowing it and what we would do about it.</p>
+    </div>
+    <div class="lg:justify-self-end">
+      <a href={SITE.cta.href} data-cta="closing-consultation" class="btn btn-light">{SITE.cta.label}</a>
+    </div>
+  </div>
+</section>

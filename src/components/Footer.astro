@@ -1,16 +1,25 @@
 ---
+import { SITE } from '../config/site';
+
 const year = new Date().getFullYear();
+const links = [
+  ['/capabilities', 'Capabilities'], ['/how-it-works', 'Approach'], ['/work', 'Work'], ['/services', 'Offerings'], ['/test', 'Free response test'], ['/about', 'About'],
+  ['/faq', 'Questions'], ['/trust', 'Your data'], ['/blog', 'Blog'], ['/consultation', 'Consultation'],
+  ['/assessment', 'Assessment'], ['/pricing', 'Report pricing'],
+  ['/refunds', 'Refunds'], ['/privacy', 'Privacy'], ['/terms', 'Terms'],
+];
 ---
 
-<footer class="border-t border-hairline bg-surface print:hidden">
-  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-8 sm:flex-row">
-    <p class="text-sm text-muted-foreground">© {year} LeTrainAI. All rights reserved.</p>
-    <div class="flex flex-wrap items-center justify-center gap-6">
-      <a href="mailto:hello@letrainai.com" class="text-sm text-muted-foreground transition-colors hover:text-ink">hello@letrainai.com</a>
-      <a href="/pricing" class="text-sm text-muted-foreground transition-colors hover:text-ink">Pricing</a>
-      <a href="/refunds" class="text-sm text-muted-foreground transition-colors hover:text-ink">Refunds</a>
-      <a href="/privacy" class="text-sm text-muted-foreground transition-colors hover:text-ink">Privacy</a>
-      <a href="/terms" class="text-sm text-muted-foreground transition-colors hover:text-ink">Terms</a>
+<footer class="pb-24 md:pb-0 print:hidden">
+  <div class="wrap grid gap-10 border-t border-hairline py-14 md:grid-cols-[1fr_1.4fr]">
+    <div>
+      <p class="font-serif text-3xl font-bold tracking-tight text-brand-800">Production. Automation. Scale.</p>
+      <p class="mt-3">{SITE.location}</p>
+      <a href={`mailto:${SITE.email}`} class="underline underline-offset-4 hover:text-brand-700">{SITE.email}</a>
     </div>
+    <ul class="grid grid-cols-2 gap-x-6 gap-y-1 sm:grid-cols-3">
+      {links.map(([href, label]) => <li><a href={href} class="inline-block py-1.5 hover:text-brand-700 hover:underline underline-offset-4">{label}</a></li>)}
+    </ul>
+    <p class="text-sm md:col-span-2">© {year} {SITE.name}</p>
   </div>
 </footer>

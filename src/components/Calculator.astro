@@ -1,0 +1,42 @@
+---
+const inputs = [
+  { id: 'hours', label: 'Hours a week spent on repetitive work', min: 0, max: 200, step: 1, value: 10, unit: '' },
+  { id: 'rate', label: 'Loaded cost of an hour', min: 15, max: 250, step: 5, value: 40, unit: '$' },
+];
+---
+
+<div class="slab grid gap-8 p-6 sm:p-10 lg:grid-cols-[1.25fr_1fr] lg:items-center" data-calc>
+  <div class="space-y-8">
+    {inputs.map((i) => (
+      <div>
+        <div class="flex items-baseline justify-between gap-4">
+          <label for={`calc-${i.id}`} class="font-semibold text-ink">{i.label}</label>
+          <output class="font-serif text-3xl tabular-nums text-ink" data-out={i.id} data-unit={i.unit}>{i.unit}{i.value}</output>
+        </div>
+        <input id={`calc-${i.id}`} data-in={i.id} type="range" min={i.min} max={i.max} step={i.step} value={i.value} class="slider mt-3 h-8 w-full" />
+      </div>
+    ))}
+  </div>
+  <div class="slab slab-brand p-8" aria-live="polite">
+    <p>Cost of that work in a year</p>
+    <p class="my-2 font-serif text-6xl tabular-nums text-paper-on-dark" data-total>$20,000</p>
+    <p class="text-sm">Your own figures over 50 working weeks. An estimate, not a promise.</p>
+  </div>
+</div>
+
+<script>
+  import { track } from '@/lib/analytics/client';
+  const root = document.querySelector('[data-calc]');
+  if (root) {
+    const val = (id: string) => Number(root.querySelector<HTMLInputElement>(`[data-in="${id}"]`)!.value);
+    const update = () => {
+      root.querySelectorAll<HTMLOutputElement>('[data-out]').forEach((o) => {
+        o.value = `${o.dataset.unit}${val(o.dataset.out!).toLocaleString('en-US')}`;
+      });
+      root.querySelector('[data-total]')!.textContent = `$${(val('hours') * val('rate') * 50).toLocaleString('en-US')}`;
+    };
+    root.addEventListener('input', update);
+    root.addEventListener('change', () => track('cta_click', { ctaId: 'calculator-use', page: location.pathname }), { once: true });
+    update();
+  }
+</script>

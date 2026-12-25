@@ -2,6 +2,7 @@ import { defineAction, ActionError } from "astro:actions";
 import { z } from "astro/zod";
 
 import {
+  CONTACT_FAILED_MESSAGE,
   CONTACT_RATE_LIMIT_MESSAGE,
   CONTACT_SUCCESS_MESSAGE,
   isRateLimited,
@@ -9,6 +10,7 @@ import {
   validateContactPayload,
 } from "@/lib/contact";
 import { trackEvent } from "@/lib/analytics";
+import { sendLeadAlert } from "@/lib/lead-alert";
 import { getClientIp } from "@/lib/client-ip";
 
 /**
@@ -16,8 +18,8 @@ import { getClientIp } from "@/lib/client-ip";
  *
  * `contact` is a thin wrapper around src/lib/contact.ts (framework-free
  * logic, unit-testable). Legacy route semantics preserved: rate limit ->
- * validate -> best-effort persist -> best-effort analytics. The DB write
- * never breaks the user response; the user never sees a stack trace.
+ * validate -> persist + email alert (failure of both is reported) -> best-effort analytics.
+ * The user never sees a stack trace.
  *
  * Turnstile: DEFERRED (locked decision — limiter labeled TRANSITIONAL).
  */
@@ -43,8 +45,18 @@ export const server = {
         });
       }
 
-      // Best-effort persistence: never loses the submission.
-      await persistContactLead(validation.lead);
+      // Store it and email it. Only if both fail is the lead lost, and then
+      // the visitor is told, so they can email instead of waiting on us.
+      const [{ insertedId }, alerted] = await Promise.all([
+        persistContactLead(validation.lead),
+        sendLeadAlert(validation.lead),
+      ]);
+      if (!insertedId && !alerted) {
+        throw new ActionError({
+          code: "INTERNAL_SERVER_ERROR",
+          message: CONTACT_FAILED_MESSAGE,
+        });
+      }
 
       // Best-effort analytics (fire-and-forget).
       void trackEvent("contact_submit", null, null, null);

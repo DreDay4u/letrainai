@@ -1,0 +1,63 @@
+---
+export const prerender = true;
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ClosingCta from '../../components/ClosingCta.astro';
+import { getServices } from '../../lib/services';
+import { SITE } from '../../config/site';
+
+export async function getStaticPaths() {
+  return (await getServices()).map((service) => ({ params: { slug: service.id }, props: { service } }));
+}
+
+const { service } = Astro.props;
+const d = service.data;
+const lists = [
+  { title: 'What’s included', items: d.includes },
+  { title: 'What you do', items: d.youDo },
+  { title: 'Limits', items: d.limits },
+].filter((l) => l.items.length);
+---
+
+<BaseLayout title={`${d.name} — LeTrain AI`} description={d.summary}>
+  <section class="wrap pt-12 pb-16 sm:pt-20">
+    <h1 class="max-w-3xl text-hero">{d.name}</h1>
+    <div class="mt-8 grid gap-6 border-t border-hairline pt-8 md:grid-cols-2">
+      <p class="max-w-xl text-xl">{d.problem}</p>
+      <p class="max-w-xl text-xl font-semibold text-ink">{d.outcome}</p>
+    </div>
+    {d.price && <p class="mt-6 text-lg font-semibold text-brand-700">{d.price}</p>}
+    <a href={SITE.cta.href} data-cta={`service-${service.id}-consultation`} class="btn mt-10">{SITE.cta.label}</a>
+    {service.id === 'never-miss-a-lead' && <p class="mt-5"><a class="link" href="/test">Or ask for a free response test</a></p>}
+  </section>
+
+  <section class="py-16 sm:py-24">
+    <div class="wrap">
+      <h2 class="text-display font-medium">The 30-second version</h2>
+      <p class="mt-4 max-w-2xl text-xl">{d.demo}</p>
+      <div class="mt-12 grid items-start gap-6 lg:grid-cols-3">
+        {lists.map((l) => (
+          <div class="slab p-7">
+            <h3 class="text-2xl font-medium">{l.title}</h3>
+            <ul class="mt-4 space-y-3">
+              {l.items.map((item) => (
+                <li class="flex gap-3"><span class="mt-2.5 size-2 shrink-0 bg-leaf" aria-hidden="true" />{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {d.faqs.length > 0 && (
+    <section class="wrap max-w-3xl! pt-16 sm:pt-24">
+      <h2 class="text-display font-medium">Questions</h2>
+      <div class="mt-8 space-y-3">
+        {d.faqs.map((f) => (
+          <details class="slab faq"><summary>{f.q}</summary><p>{f.a}</p></details>
+        ))}
+      </div>
+    </section>
+  )}
+  <ClosingCta />
+</BaseLayout>

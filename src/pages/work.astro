@@ -1,0 +1,30 @@
+---
+export const prerender = true;
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ClosingCta from '../components/ClosingCta.astro';
+import { WORK } from '../config/work';
+---
+
+<BaseLayout title="Work — LeTrain AI" description="Websites, products and business systems built by LeTrain." noindex>
+  <section class="wrap pt-12 pb-4 sm:pt-20">
+    <h1 class="max-w-3xl text-hero">Selected work.</h1>
+    <p class="mt-6 max-w-xl text-xl">A plumbing contractor, a tax practice and a product for families. Each link goes to the live site.</p>
+  </section>
+  {WORK.map((w, i) => (
+    <section id={w.slug} class="wrap grid items-center gap-8 py-12 sm:py-16 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
+      <figure class:list={['slab p-3 sm:p-4', i % 2 === 1 && 'lg:order-2']}>
+        <span class="screen"><img src={`/work/${w.slug}.webp`} width="1006" height="679" loading={i === 0 ? 'eager' : 'lazy'} alt={w.alt} /></span>
+      </figure>
+      <div>
+        <h2 class="text-display">{w.name}</h2>
+        <p class="mt-3 text-ink">{w.field} · <span class="font-semibold text-brand-700">{w.status}</span></p>
+        <p class="mt-4 text-lg">{w.summary}</p>
+        <ul class="mt-6 space-y-3 border-t border-brand-700 pt-5">
+          {w.scope.map((item) => <li>{item}</li>)}
+        </ul>
+        <a href={w.url} class="link mt-6 inline-block" target="_blank" rel="noopener" data-cta={`work-${w.slug}`}>Visit {w.url.replace('https://', '')}</a>
+      </div>
+    </section>
+  ))}
+  <ClosingCta />
+</BaseLayout>

@@ -1,0 +1,33 @@
+---
+export const prerender = true;
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ClosingCta from '../components/ClosingCta.astro';
+import { STEPS } from '../config/site';
+
+const you = [
+  'Walk us through a normal week.',
+  'Agree the scope before anything is built.',
+  'Test it and approve what goes live.',
+  'Judge it on the numbers.',
+];
+---
+
+<BaseLayout title="Approach — LeTrain AI" description="Assess, design, build, operate: how a LeTrain engagement runs and what you do at each stage.">
+  <section class="wrap max-w-4xl! pt-12 sm:pt-20">
+    <h1 class="text-hero">Assess, design, build, operate.</h1>
+    <p class="mt-6 max-w-lg text-xl">Every engagement runs in this order, and you approve before anything goes live.</p>
+    <ol class="mt-14 space-y-6" data-stagger>
+      {STEPS.map((s, i) => (
+        <li class="slab grid gap-4 p-7 sm:grid-cols-[4rem_1fr] sm:p-10">
+          <span class="numeral" aria-hidden="true">{['I', 'II', 'III', 'IV'][i]}</span>
+          <div>
+            <h2 class="text-3xl">{s.title}</h2>
+            <p class="mt-3 text-lg">{s.text}</p>
+            <p class="mt-4 border-t border-hairline pt-4"><strong class="text-ink">Your part:</strong> {you[i]}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <ClosingCta />
+</BaseLayout>

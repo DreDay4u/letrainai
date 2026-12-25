@@ -1,0 +1,15 @@
+---
+export const prerender = true;
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Offerings from '../../components/Offerings.astro';
+import ClosingCta from '../../components/ClosingCta.astro';
+---
+
+<BaseLayout title="Offerings — LeTrain AI" description="Defined engagements: missed-lead recovery, review generation and customer follow-up, set up and run for you.">
+  <section class="wrap pt-12 sm:pt-20">
+    <h1 class="max-w-3xl text-hero">Ready-built offerings</h1>
+    <p class="mt-6 mb-14 max-w-xl text-lg">Each is set up and run for you, with a plain report of what it did.</p>
+    <Offerings />
+  </section>
+  <ClosingCta />
+</BaseLayout>

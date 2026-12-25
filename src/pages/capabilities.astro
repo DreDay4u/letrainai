@@ -1,0 +1,29 @@
+---
+export const prerender = true;
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SystemFlow from '../components/SystemFlow.astro';
+import ClosingCta from '../components/ClosingCta.astro';
+import { PRACTICES } from '../config/site';
+---
+
+<BaseLayout title="Capabilities — LeTrain AI" description="Production, automation and scale: what LeTrain does for a growing business.">
+  <section class="wrap pt-12 pb-8 sm:pt-20">
+    <h1 class="max-w-3xl text-hero">Three disciplines, one firm.</h1>
+    <p class="mt-6 max-w-xl text-xl">Each can be taken on by itself. They work best in this order: make it repeatable, take the manual steps out, then grow.</p>
+  </section>
+  <section class="wrap space-y-8 py-12" data-stagger>
+    {PRACTICES.map((p) => (
+      <div id={p.name.toLowerCase()} class="slab grid gap-8 p-7 sm:p-12 lg:grid-cols-[1fr_1.2fr]">
+        <div>
+          <h2 class="text-display">{p.name}</h2>
+          <p class="mt-4 max-w-md text-lg text-ink">{p.summary}</p>
+        </div>
+        <ul class="space-y-4">
+          {p.items.map((item) => <li class="well px-5 py-4">{item}</li>)}
+        </ul>
+      </div>
+    ))}
+  </section>
+  <SystemFlow />
+  <ClosingCta />
+</BaseLayout>
