@@ -24,7 +24,7 @@ const lists = [
       <h1 class="text-hero font-extrabold">{d.name}</h1>
       <p class="mt-6 max-w-xl text-xl">{d.problem}</p>
       <p class="mt-4 max-w-xl text-xl font-semibold text-ink">{d.outcome}</p>
-      {d.price && <p class="mt-4 text-lg font-semibold text-copper-700">{d.price}</p>}
+      {d.price && <p class="mt-4 text-lg font-semibold text-brand-700">{d.price}</p>}
       <a href={SITE.cta.href} data-cta={`service-${service.id}-test`} class="btn mt-8">{SITE.cta.label}</a>
     </div>
     <img src={`/art/${d.art}.webp`} alt="" width="520" height="520" class="mx-auto w-full max-w-sm" />
@@ -40,7 +40,7 @@ const lists = [
             <h3 class="text-2xl font-bold">{l.title}</h3>
             <ul class="mt-4 space-y-3">
               {l.items.map((item) => (
-                <li class="flex gap-3"><span class="mt-2.5 size-2 shrink-0 rounded-full bg-copper" aria-hidden="true" />{item}</li>
+                <li class="flex gap-3"><span class="mt-2.5 size-2 shrink-0 rounded-full bg-leaf" aria-hidden="true" />{item}</li>
               ))}
             </ul>
           </div>

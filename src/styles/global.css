@@ -8,47 +8,46 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ══════════════════════════════════════════════════════════════════
-   LeTrain "matte relief" system: soft sculpted paper-clay surfaces.
-   Sage paper ground, deep forest acts, sand and copper accents.
-   Token NAMES are kept from the previous system so interior pages and
-   islands inherit the new look without edits.
+   LeTrain neumorphism: one light gray material, emerald accent.
+   Surfaces are the page color and are shaped by light (top left) and
+   shade (bottom right): raised for things you press or read, pressed
+   in for things you fill. Text and controls never rely on shadow alone.
    ══════════════════════════════════════════════════════════════════ */
 @theme {
-  --color-canvas: #e7ece5;        /* page: sage paper */
-  --color-surface: #dde5dd;       /* lower band */
-  --color-surface-deep: #ccd8ce;
-  --color-raised: #f4f2e8;        /* cream raised slab */
-  --color-hairline: #bfccc2;
+  --color-canvas: #e4e8eb;
+  --color-surface: #e4e8eb;
+  --color-surface-deep: #d3d9de;
+  --color-raised: #e6eaed;
+  --color-hairline: #c3ccd3;
 
-  --color-ink: #132720;
-  --color-body: #2c4038;
-  --color-muted: #45564d;
+  --color-ink: #10201c;
+  --color-body: #31413e;
+  --color-muted: #475754;
 
-  --color-forest-800: #183229;
-  --color-forest-700: #1f3d34;
-  --color-forest-600: #2b5244;
-  --color-forest-500: #7f9e90;    /* sage */
-  --color-accent: var(--color-forest-700);
-  --color-accent-hover: var(--color-forest-600);
+  --color-brand-900: #043528;
+  --color-brand-800: #064e3b;
+  --color-brand-700: #046a4b;    /* emerald: buttons, links, accent text */
+  --color-brand-600: #057a56;
+  --color-brand-500: #34b98a;
+  --color-accent: var(--color-brand-700);
+  --color-accent-hover: var(--color-brand-800);
 
-  --color-copper-700: #86461f;    /* copper as text on light */
-  --color-copper: #dd9660;        /* copper fill, ink text on top */
-  --color-sand: #e6cba2;
-  --color-clay: #6b4433;
-  --color-gold-700: var(--color-copper-700);
-  --color-gold-600: var(--color-copper-700);
-  --color-gold-500: var(--color-copper);
-  --color-gold-300: var(--color-sand);
-  --color-gold-glow: var(--color-sand);
-  --color-gold: var(--color-copper-700);
+  --color-leaf: #12a474;
+  --color-mint: #a9ebcf;
+  --color-gold-700: var(--color-brand-700);
+  --color-gold-600: var(--color-brand-700);
+  --color-gold-500: var(--color-leaf);
+  --color-gold-300: var(--color-mint);
+  --color-gold-glow: var(--color-mint);
+  --color-gold: var(--color-brand-700);
 
-  --color-abyss-950: #10251e;
-  --color-abyss-900: #1f3d34;
-  --color-abyss-800: #2b5244;
-  --color-paper-on-dark: #f4f2e8;
-  --color-mist-on-dark: #c8d8cd;
-  --color-dark-surface: var(--color-forest-700);
-  --color-focus: var(--color-copper-700);
+  --color-abyss-950: var(--color-brand-900);
+  --color-abyss-900: var(--color-brand-800);
+  --color-abyss-800: var(--color-brand-700);
+  --color-paper-on-dark: #f4f8f7;
+  --color-mist-on-dark: #d3ebe0;
+  --color-dark-surface: var(--color-brand-800);
+  --color-focus: var(--color-brand-600);
 
   --color-background: var(--color-canvas);
   --color-foreground: var(--color-ink);
@@ -56,15 +55,15 @@
   --color-card-foreground: var(--color-ink);
   --color-popover: var(--color-raised);
   --color-popover-foreground: var(--color-ink);
-  --color-primary: var(--color-forest-700);
-  --color-primary-foreground: #f4f2e8;
+  --color-primary: var(--color-brand-700);
+  --color-primary-foreground: #ffffff;
   --color-secondary: var(--color-surface-deep);
   --color-secondary-foreground: var(--color-ink);
   --color-muted-foreground: var(--color-muted);
   --color-destructive: #9b2c1f;
   --color-border: var(--color-hairline);
   --color-input: var(--color-hairline);
-  --color-ring: var(--color-copper-700);
+  --color-ring: var(--color-brand-600);
 
   --font-sans: 'Figtree Variable', system-ui, sans-serif;
   --font-serif: 'Bricolage Grotesque Variable', system-ui, sans-serif; /* display face */
@@ -88,9 +87,10 @@
   --radius-xl: 1.5rem;
   --radius-2xl: 2rem;
 
-  /* Relief shadows: one light source, top left. */
-  --shadow-card: 0 1px 1px rgb(19 39 32 / .10), 0 8px 18px -8px rgb(19 39 32 / .22);
-  --shadow-lift: 0 2px 3px rgb(19 39 32 / .12), 0 22px 36px -14px rgb(19 39 32 / .34);
+  /* One light source, top left. */
+  --shadow-card: -6px -6px 14px rgb(255 255 255 / .85), 7px 7px 18px rgb(148 162 176 / .48);
+  --shadow-lift: -9px -9px 20px rgb(255 255 255 / .95), 12px 12px 28px rgb(138 153 168 / .55);
+  --shadow-well: inset 4px 4px 9px rgb(148 162 176 / .48), inset -4px -4px 9px rgb(255 255 255 / .9);
 
   /* ── Motion ── */
   --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);    /* out-expo register: weighty, no bounce */
@@ -146,7 +146,7 @@
     text-wrap: balance;
   }
   ::selection {
-    background: var(--color-sand);
+    background: var(--color-mint);
     color: var(--color-abyss-950);
   }
   /* Dark acts scope native UI (form controls/scrollbars) so they don't flash light */
@@ -155,51 +155,41 @@
 
 
 @layer base {
-  body { caret-color: var(--color-copper-700); }
-  /* Paper grain: one tiny SVG tile, no image request. */
-  body::before {
-    content: ""; position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: .28; mix-blend-mode: soft-light;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-  @media print { body::before { display: none; } }
+  body { caret-color: var(--color-brand-700); }
 }
 
 @layer components {
-  /* Raised matte slab */
-  .slab {
-    background: var(--color-raised);
-    border-radius: var(--radius-xl);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / .75), inset 0 -2px 0 rgb(19 39 32 / .07), var(--shadow-card);
-  }
-  .slab-forest { background: var(--color-forest-700); color: var(--color-mist-on-dark); box-shadow: inset 0 1px 0 rgb(255 255 255 / .12), var(--shadow-lift); }
-  .slab-sand { background: var(--color-sand); }
-  .slab-forest h2, .slab-forest h3, .on-dark h2, .on-dark h3 { color: var(--color-paper-on-dark); }
+  /* Raised slab */
+  .slab { background: var(--color-raised); border-radius: var(--radius-2xl); box-shadow: var(--shadow-card); }
+  .slab .slab { border-radius: var(--radius-xl); }
+  .well { border-radius: var(--radius-xl); box-shadow: var(--shadow-well); }
+  .slab-brand { background: var(--color-brand-800); color: var(--color-mist-on-dark); }
+  .slab-brand h2, .slab-brand h3 { color: var(--color-paper-on-dark); }
 
-  /* Pressable pill */
+  /* Pressable pill: raised, presses in */
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
     min-height: 3rem; padding: .7rem 1.6rem; border-radius: 999px; border: 0; cursor: pointer;
     font-weight: 650; font-size: 1rem; line-height: 1.2; text-align: center;
-    background: var(--color-forest-700); color: var(--color-raised);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / .18), inset 0 -3px 0 rgb(0 0 0 / .22), 0 10px 18px -10px rgb(19 39 32 / .55);
+    background: var(--color-brand-700); color: #fff; box-shadow: var(--shadow-card);
     transition: translate .18s var(--ease-premium), box-shadow .18s var(--ease-premium), background-color .18s;
   }
-  .btn:hover { background: var(--color-forest-600); translate: 0 -2px; }
-  .btn:active { translate: 0 1px; box-shadow: inset 0 2px 4px rgb(0 0 0 / .25); }
-  .btn:disabled { opacity: .6; cursor: progress; translate: none; }
-  .btn-sand { background: var(--color-sand); color: var(--color-ink); }
-  .btn-sand:hover { background: #efd9b6; }
-  .btn-soft { background: var(--color-raised); color: var(--color-ink); box-shadow: inset 0 -3px 0 rgb(19 39 32 / .1), var(--shadow-card); }
-  .btn-soft:hover { background: #fbfaf3; }
+  .btn:hover { background: var(--color-brand-800); box-shadow: var(--shadow-lift); }
+  .btn:active { translate: 0 1px; box-shadow: inset 3px 3px 8px rgb(0 0 0 / .3); }
+  .btn:disabled { opacity: .6; cursor: progress; }
+  .btn-soft, .btn-light { background: var(--color-raised); color: var(--color-brand-800); }
+  .btn-soft:hover, .btn-light:hover { background: #edf0f2; }
+  .btn-soft:active, .btn-light:active { box-shadow: var(--shadow-well); }
+  .btn-light { box-shadow: 0 10px 22px -10px rgb(0 0 0 / .5); }
   .btn-sm { min-height: 2.5rem; padding: .45rem 1.1rem; font-size: .9375rem; }
 
-  .link { color: var(--color-forest-700); font-weight: 600; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
-  .link:hover { color: var(--color-copper-700); }
+  .link { color: var(--color-brand-700); font-weight: 600; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+  .link:hover { color: var(--color-brand-900); }
 
   .field {
     width: 100%; min-height: 3rem; padding: .7rem 1rem; border-radius: var(--radius-md);
-    background: #fbfaf5; color: var(--color-ink); border: 1px solid #8a9b90;
-    box-shadow: inset 0 2px 4px rgb(19 39 32 / .09);
+    background: var(--color-canvas); color: var(--color-ink); border: 1px solid #6d7c85;
+    box-shadow: var(--shadow-well);
   }
   .field::placeholder { color: var(--color-muted); }
   .wrap { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: 1.5rem; }

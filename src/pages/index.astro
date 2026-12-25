@@ -28,7 +28,7 @@ const questions = [
 <BaseLayout title="LeTrain AI — Every lead answered" description={`LeTrain AI sets up and runs instant replies, follow-up and booking for ${SITE.trades} in ${SITE.area}.`}>
   <!-- Hero -->
   <section class="relative overflow-hidden">
-    <div class="wrap relative z-10 grid items-center gap-6 pt-10 pb-40 lg:grid-cols-[1.05fr_1fr] lg:pt-14 lg:pb-52">
+    <div class="wrap relative z-10 grid items-center gap-6 pt-10 pb-16 lg:grid-cols-[1.05fr_1fr] lg:pt-14 lg:pb-24">
       <div>
         <h1 class="text-hero font-extrabold">Stop losing jobs to the phone you couldn’t answer.</h1>
         <p class="mt-6 max-w-xl text-lg text-body sm:text-xl">
@@ -39,29 +39,26 @@ const questions = [
           <a href="#missed-call" data-cta="hero-example" class="link">See what a caller gets</a>
         </div>
       </div>
-      <img src="/art/hero.webp" srcset="/art/hero-700.webp 700w, /art/hero.webp 1300w" sizes="(min-width: 1024px) 560px, 92vw" width="1300" height="1138" fetchpriority="high" class="hero-art mx-auto w-full max-w-xl" alt="A clay-style phone showing a text conversation, beside message bubbles and a booked calendar." />
+      <div class="relative mx-auto flex aspect-square w-full max-w-xl items-center justify-center">
+        <div class="absolute inset-0 rounded-full bg-raised shadow-lift" aria-hidden="true"></div>
+        <div class="well absolute inset-[9%] rounded-full!" aria-hidden="true"></div>
+        <img src="/art/hero.webp" srcset="/art/hero-700.webp 700w, /art/hero.webp 1300w" sizes="(min-width: 1024px) 560px, 92vw" width="1300" height="1138" fetchpriority="high" class="hero-art relative w-[92%]" alt="A clay-style phone showing a text conversation, beside message bubbles and a booked calendar." />
+      </div>
     </div>
-    <picture>
-      <source media="(max-width: 700px)" srcset="/art/land-1200.webp" />
-      <img src="/art/land.webp" width="2400" height="520" alt="" class="pointer-events-none absolute inset-x-0 bottom-0 h-56 w-full object-cover object-bottom sm:h-72 lg:h-80" />
-    </picture>
-    <svg class="absolute inset-x-0 -bottom-px h-10 w-full text-forest-700 sm:h-16" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true">
-      <path fill="currentColor" d="M0 34C180 2 360 4 560 26s380 40 560 18 240-30 320-22v42H0Z" />
-    </svg>
   </section>
 
   <!-- The missed-call moment -->
-  <section id="missed-call" class="on-dark scroll-mt-20 bg-forest-700 py-20 text-mist-on-dark sm:py-28">
+  <section id="missed-call" class="scroll-mt-20 py-20 sm:py-28">
     <div class="wrap grid items-center gap-12 lg:grid-cols-2">
       <div>
         <h2 class="text-display font-bold">You’re on a ladder. The phone rings.</h2>
         <dl class="mt-10 space-y-8 text-lg">
           <div>
-            <dt class="font-serif text-xl font-bold text-paper-on-dark">Without us</dt>
+            <dt class="font-serif text-xl font-bold text-ink">Without us</dt>
             <dd class="mt-1 max-w-md">The caller hears voicemail and tries the next company.</dd>
           </div>
           <div>
-            <dt class="font-serif text-xl font-bold text-sand">With us</dt>
+            <dt class="font-serif text-xl font-bold text-brand-700">With us</dt>
             <dd class="mt-1 max-w-md">They get a text from your business within a minute, say what’s wrong and pick a time. You get the details.</dd>
           </div>
         </dl>
@@ -74,7 +71,7 @@ const questions = [
   <section class="wrap py-20 sm:py-28">
     <h2 class="max-w-2xl text-display font-bold">Set up for you. Run for you. Shown in numbers.</h2>
     {lead && (
-      <a href={`/services/${lead.id}`} data-cta={`home-service-${lead.id}`} class="slab slab-sand group mt-12 grid items-center gap-6 p-6 transition-[translate,box-shadow] duration-300 ease-premium hover:-translate-y-1 hover:shadow-lift sm:grid-cols-[1.4fr_1fr] sm:p-12">
+      <a href={`/services/${lead.id}`} data-cta={`home-service-${lead.id}`} class="slab group mt-12 grid items-center gap-6 p-6 transition-[translate,box-shadow] duration-300 ease-premium hover:-translate-y-1 hover:shadow-lift sm:grid-cols-[1.4fr_1fr] sm:p-12">
         <div>
           <h3 class="text-3xl font-bold sm:text-4xl">{lead.data.name}</h3>
           <p class="mt-4 max-w-md text-lg text-ink">{lead.data.summary}</p>
@@ -100,7 +97,7 @@ const questions = [
   </section>
 
   <!-- Calculator -->
-  <section class="bg-surface py-20 sm:py-28">
+  <section class="py-20 sm:py-28">
     <div class="wrap">
       <h2 class="max-w-2xl text-display font-bold">What are missed calls costing you?</h2>
       <p class="mt-4 mb-10 max-w-xl text-lg">Move the sliders to match your business.</p>
@@ -114,8 +111,8 @@ const questions = [
     <ol class="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
       {steps.map(([title, text], i) => (
         <li class="relative">
-          <span class="flex size-14 items-center justify-center rounded-full bg-sand font-serif text-2xl font-bold text-ink shadow-card" aria-hidden="true">{i + 1}</span>
-          {i < steps.length - 1 && <span class="absolute left-16 right-0 top-7 hidden h-1.5 rounded-full bg-surface-deep lg:block" aria-hidden="true" />}
+          <span class="flex size-14 items-center justify-center rounded-full bg-raised font-serif text-2xl font-bold text-brand-700 shadow-card" aria-hidden="true">{i + 1}</span>
+          {i < steps.length - 1 && <span class="absolute left-16 right-0 top-7 hidden h-1.5 rounded-full shadow-well lg:block" aria-hidden="true" />}
           <h3 class="mt-5 text-xl font-bold">{title}</h3>
           <p class="mt-2">{text}</p>
         </li>

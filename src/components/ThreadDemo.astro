@@ -13,13 +13,13 @@ const lines = [
 
 <div class="slab mx-auto w-full max-w-md p-4 sm:p-6" data-thread>
   <p class="mb-4 text-sm font-semibold text-muted">Example conversation</p>
-  <ol class="flex min-h-[25rem] flex-col gap-3">
+  <ol class="well flex min-h-[25rem] flex-col gap-3 p-4">
     {lines.map((l) => (
       <li class:list={[
         'max-w-[85%] rounded-2xl px-4 py-2.5 leading-snug',
-        l.who === 'biz' && 'self-end bg-forest-700 text-raised shadow-card',
-        l.who === 'them' && 'self-start bg-surface-deep text-ink shadow-card',
-        l.who === 'note' && 'self-center text-center text-sm font-semibold text-copper-700',
+        l.who === 'biz' && 'self-end bg-brand-700 text-raised shadow-card',
+        l.who === 'them' && 'self-start bg-raised text-ink shadow-card',
+        l.who === 'note' && 'self-center text-center text-sm font-semibold text-brand-700',
       ]}>
         <span class="sr-only">{l.who === 'biz' ? 'Your business: ' : l.who === 'them' ? 'Caller: ' : ''}</span>{l.text}
       </li>
