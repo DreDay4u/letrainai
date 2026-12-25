@@ -3,10 +3,10 @@ import { getServices } from '../lib/services';
 const services = await getServices();
 ---
 
-<ul class="border-t border-hairline" data-stagger>
+<ul class="space-y-5" data-stagger>
   {services.map((s) => (
-    <li class="border-b border-hairline">
-      <a href={`/services/${s.id}`} data-cta={`offering-${s.id}`} class="group grid gap-2 rounded-md px-2 py-8 transition-shadow duration-300 hover:shadow-card sm:px-5 md:grid-cols-[1fr_1.3fr_auto] md:items-baseline md:gap-8">
+    <li>
+      <a href={`/services/${s.id}`} data-cta={`offering-${s.id}`} class="slab group grid gap-2 px-6 py-7 sm:px-8 md:grid-cols-[1fr_1.3fr_auto] md:items-baseline md:gap-8">
         <h3 class="text-2xl sm:text-3xl">{s.data.name}</h3>
         <p class="max-w-xl">{s.data.summary}{s.data.price && <span class="mt-1 block font-semibold text-ink">{s.data.price}</span>}</p>
         <span class="link justify-self-start">Details</span>

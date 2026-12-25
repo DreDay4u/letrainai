@@ -24,9 +24,9 @@ const current = (l: (typeof links)[number]) => (path.startsWith(l.href) ? 'page'
       LeTrain
     </a>
 
-    <div class="hidden items-center gap-8 text-[0.9375rem] lg:flex">
+    <div class="hidden items-center gap-2 text-[0.9375rem] lg:flex">
       {links.map((l) => <a href={l.href} class="nav-link" data-section={l.section} aria-current={current(l)}>{l.label}</a>)}
-      <a href={SITE.cta.href} data-cta="header-consultation-desktop" class="btn btn-sm">{SITE.cta.label}</a>
+      <a href={SITE.cta.href} data-cta="header-consultation-desktop" class="btn btn-sm ml-4">{SITE.cta.label}</a>
     </div>
 
     <details class="relative lg:hidden" data-menu>

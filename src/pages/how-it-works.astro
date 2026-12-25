@@ -19,7 +19,7 @@ const you = [
     <ol class="mt-14 space-y-6" data-stagger>
       {STEPS.map((s, i) => (
         <li class="slab grid gap-4 p-7 sm:grid-cols-[4rem_1fr] sm:p-10">
-          <span class="font-serif text-3xl text-brand-700" aria-hidden="true">{['I', 'II', 'III', 'IV'][i]}</span>
+          <span class="numeral" aria-hidden="true">{['I', 'II', 'III', 'IV'][i]}</span>
           <div>
             <h2 class="text-3xl">{s.title}</h2>
             <p class="mt-3 text-lg">{s.text}</p>

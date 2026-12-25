@@ -68,7 +68,7 @@ const questions = [
     <ol class="mt-12 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
       {STEPS.map((s, i) => (
         <li class="step" data-at={(i + 0.5) / STEPS.length}>
-          <span class="font-serif text-2xl text-brand-700" aria-hidden="true">{['I', 'II', 'III', 'IV'][i]}</span>
+          <span class="numeral" aria-hidden="true">{['I', 'II', 'III', 'IV'][i]}</span>
           <h3 class="mt-2 text-2xl">{s.title}</h3>
           <p class="mt-3">{s.text}</p>
         </li>
@@ -84,8 +84,8 @@ const questions = [
     <ul class="mt-12 grid gap-8 md:grid-cols-3" data-stagger>
       {WORK.map((w) => (
         <li>
-          <a href={`/work#${w.slug}`} class="slab block h-full p-3 transition-shadow duration-300 hover:shadow-lift" data-cta={`home-work-${w.slug}`}>
-            <img src={`/work/${w.slug}.webp`} width="1006" height="679" loading="lazy" class="w-full rounded-lg" alt="" />
+          <a href={`/work#${w.slug}`} class="slab block h-full p-3" data-cta={`home-work-${w.slug}`}>
+            <span class="screen"><img src={`/work/${w.slug}.webp`} width="1006" height="679" loading="lazy" alt="" /></span>
             <h3 class="mt-4 px-2 text-2xl">{w.name}</h3>
             <p class="mt-1 px-2 pb-2">{w.field}</p>
           </a>
@@ -116,9 +116,9 @@ const questions = [
   <!-- Questions -->
   <section class="wrap grid gap-10 pt-16 sm:pt-24 lg:grid-cols-[1fr_1.6fr]">
     <h2 class="text-display">Questions</h2>
-    <div class="border-t border-hairline">
+    <div>
       {questions.map(([q, a]) => (
-        <details class="faq border-b border-hairline"><summary>{q}</summary><p>{a}</p></details>
+        <details class="faq"><summary>{q}</summary><p>{a}</p></details>
       ))}
     </div>
   </section>
