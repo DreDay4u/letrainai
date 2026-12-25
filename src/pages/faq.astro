@@ -5,20 +5,20 @@ import ClosingCta from '../components/ClosingCta.astro';
 
 const faqGroups = [
   {
-    title: "The service",
+    title: "Working with us",
     items: [
-      { q: "Is it a robot answering my phone?", a: "By default it texts missed callers. Voice answering is optional and says it is automated." },
-      { q: "Do I need new software?", a: "No. We set up on what you already use first." },
-      { q: "We answer our phones. Why test?", a: "Then the test costs you nothing, and you have it in writing." },
-      { q: "Do you guarantee more jobs?", a: "No. We show replies and bookings so you can judge." },
+      { q: "What do you actually do?", a: "Production, automation and scaling work: we make repeatable work run the same way every time, with less of it done by hand." },
+      { q: "Do we have to replace our software?", a: "Usually not. We build on what you already use first." },
+      { q: "How do you price the work?", a: "By written scope. You see what changes and what it costs before we build." },
+      { q: "Do you guarantee results?", a: "No. We agree what to measure and report it, so you can judge." },
     ],
   },
   {
     title: "Your data and terms",
     items: [
-      { q: "Can I cancel?", a: "Yes, with 30 days' notice." },
-      { q: "Who sees my customer data?", a: "Us and the providers we list for you before setup." },
+      { q: "Who owns what you build?", a: "Your data, your accounts and your customer list stay yours." },
       { q: "What goes out in my name?", a: "Only messages you have approved." },
+      { q: "Can I cancel a monthly service?", a: "Yes, with 30 days' notice." },
     ],
   },
 ];
@@ -26,7 +26,7 @@ const faqGroups = [
 
 <BaseLayout
   title="Questions — LeTrain AI"
-  description="Straight answers about LeTrain AI's missed-call replies, follow-up, your data and cancelling."
+  description="Straight answers about how LeTrain works, pricing, your data and cancelling."
 >
   <script is:inline type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
@@ -40,10 +40,10 @@ const faqGroups = [
     ),
   })} />
   <section class="wrap max-w-3xl! pt-12 sm:pt-20">
-    <h1 class="text-hero font-extrabold">Fair questions</h1>
+    <h1 class="text-hero font-medium">Questions</h1>
     {faqGroups.map((group) => (
       <div class="mt-12">
-        <h2 class="mb-5 text-2xl font-bold">{group.title}</h2>
+        <h2 class="mb-5 text-2xl font-medium">{group.title}</h2>
         <div class="space-y-3">
           {group.items.map((item) => (
             <details class="slab faq"><summary>{item.q}</summary><p>{item.a}</p></details>

@@ -1,157 +1,104 @@
 ---
 export const prerender = true;
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ThreadDemo from '../components/ThreadDemo.astro';
+import Offerings from '../components/Offerings.astro';
 import Calculator from '../components/Calculator.astro';
 import ClosingCta from '../components/ClosingCta.astro';
-import { getServices } from '../lib/services';
-import { SITE } from '../config/site';
-
-const [lead, ...rest] = await getServices();
-
-const steps = [
-  ['We test how you respond today', 'We call and message the way a customer would, and write down what happens.'],
-  ['We set it up on your number', 'No new software for you to learn.'],
-  ['You approve every message', 'Nothing goes out in your name until you say so.'],
-  ['We check it monthly', 'We test your lead line again and send you the numbers.'],
-];
+import { SITE, PRACTICES, STEPS } from '../config/site';
 
 const questions = [
-  ['Is it a robot answering my phone?', 'By default it texts missed callers. Voice answering is optional and says it is automated.'],
-  ['Do I need new software?', 'No.'],
-  ['Can I cancel?', "Yes, with 30 days' notice."],
-  ['Who sees my customer data?', 'Us and the providers we list for you.'],
-  ['Do you guarantee more jobs?', 'No. We show replies and bookings so you can judge.'],
+  ['What kind of business do you work with?', 'Owner-led and growing businesses where manual work is starting to limit how much they can take on.'],
+  ['Do we have to replace our software?', 'Usually not. We build on what you already use first.'],
+  ['How do you price the work?', 'By written scope. You see what changes and what it costs before we build.'],
+  ['Who owns what you build?', 'Your data, your accounts and your customer list stay yours.'],
+  ['Do you guarantee results?', 'No. We agree what to measure and report it, so you can judge.'],
 ];
 ---
 
-<BaseLayout title="LeTrain AI — Every lead answered" description={`LeTrain AI sets up and runs automatic replies, follow-up and booking for ${SITE.trades} in ${SITE.area}.`}>
+<BaseLayout title="LeTrain AI — Production, automation and scale" description="LeTrain builds the production and automation systems that help a business take on more work without adding the same overhead.">
   <!-- Hero -->
-  <section class="relative overflow-hidden">
-    <div class="wrap relative z-10 grid items-center gap-6 pt-10 pb-16 lg:grid-cols-[1.05fr_1fr] lg:pt-14 lg:pb-24">
-      <div>
-        <h1 class="text-hero font-extrabold">Stop losing jobs to the phone you couldn’t answer.</h1>
-        <p class="mt-6 max-w-xl text-lg text-body sm:text-xl">
-          LeTrain sets up and runs automatic replies, follow-up and booking for {SITE.trades} in {SITE.area}.
-        </p>
-        <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-          <a href={SITE.cta.href} data-cta="hero-test" class="btn">{SITE.cta.label}</a>
-          <a href="#missed-call" data-cta="hero-example" class="link">See what a caller gets</a>
-        </div>
-      </div>
-      <div class="relative mx-auto flex aspect-square w-full max-w-xl items-center justify-center">
-        <div class="absolute inset-0 rounded-full bg-raised shadow-lift" aria-hidden="true"></div>
-        <div class="well absolute inset-[9%] rounded-full!" aria-hidden="true"></div>
-        <img src="/art/hero.webp" srcset="/art/hero-700.webp 700w, /art/hero.webp 1300w" sizes="(min-width: 1024px) 560px, 92vw" width="1300" height="1138" fetchpriority="high" class="hero-art relative w-[92%]" alt="A clay-style phone showing a text conversation, beside message bubbles and a booked calendar." />
+  <section class="wrap grid items-center gap-8 pt-10 pb-12 sm:pt-16 lg:grid-cols-[1fr_1.05fr] lg:pb-16">
+    <div>
+      <h1 class="text-hero">We build the systems that let a business scale.</h1>
+      <p class="mt-7 max-w-lg text-lg sm:text-xl">
+        Production, automation and the operating discipline behind them, designed around how your company already works.
+      </p>
+      <div class="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a href={SITE.cta.href} data-cta="hero-consultation" class="btn">{SITE.cta.label}</a>
+        <a href="#capabilities" data-cta="hero-capabilities" class="link">What we do</a>
       </div>
     </div>
+    <img src="/art/colonnade.webp" srcset="/art/colonnade-700.webp 700w, /art/colonnade.webp 1300w" sizes="(min-width: 1024px) 580px, 92vw" width="1300" height="911" fetchpriority="high" class="w-full drop-shadow-[14px_22px_24px_rgb(120_136_152/0.45)]" alt="Five stone columns rising in height on a plinth, the tallest in emerald." />
   </section>
 
-  <!-- The missed-call moment -->
-  <section id="missed-call" class="scroll-mt-20 py-20 sm:py-28">
-    <div class="wrap grid items-center gap-12 lg:grid-cols-2">
-      <div>
-        <h2 class="text-display font-bold">You’re on a ladder. The phone rings.</h2>
-        <dl class="mt-10 space-y-8 text-lg">
-          <div>
-            <dt class="font-serif text-xl font-bold text-ink">Without us</dt>
-            <dd class="mt-1 max-w-md">The caller hears voicemail and tries the next company.</dd>
-          </div>
-          <div>
-            <dt class="font-serif text-xl font-bold text-brand-700">With us</dt>
-            <dd class="mt-1 max-w-md">They get a text from your business, say what’s wrong and pick a time. You get the details.</dd>
-          </div>
-        </dl>
-      </div>
-      <ThreadDemo />
+  <!-- Capabilities -->
+  <section id="capabilities" class="wrap py-16 sm:py-24">
+    <div class="grid gap-6 lg:grid-cols-[1fr_1.4fr] lg:items-end">
+      <h2 class="text-display">Three disciplines, one firm.</h2>
+      <p class="max-w-xl text-lg lg:justify-self-end">We have the products, the services and the skills to take a slow, manual operation and make it repeatable.</p>
     </div>
-  </section>
-
-  <!-- Services -->
-  <section class="wrap py-20 sm:py-28">
-    <h2 class="max-w-2xl text-display font-bold">Set up for you. Run for you. Shown in numbers.</h2>
-    {lead && (
-      <a href={`/services/${lead.id}`} data-cta={`home-service-${lead.id}`} class="slab group mt-12 grid items-center gap-6 p-6 transition-[translate,box-shadow] duration-300 ease-premium hover:-translate-y-1 hover:shadow-lift sm:grid-cols-[1.4fr_1fr] sm:p-12">
-        <div>
-          <h3 class="text-3xl font-bold sm:text-4xl">{lead.data.name}</h3>
-          <p class="mt-4 max-w-md text-lg text-ink">{lead.data.summary}</p>
-          {lead.data.price && <p class="mt-3 font-semibold text-ink">{lead.data.price}</p>}
-          <span class="btn btn-sm mt-7">See how it works</span>
+    <div class="slab mt-12 grid divide-y divide-hairline lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+      {PRACTICES.map((p) => (
+        <div class="p-7 sm:p-10">
+          <h3 class="text-3xl">{p.name}</h3>
+          <p class="mt-4 text-ink">{p.summary}</p>
+          <ul class="mt-6 space-y-3 border-t border-brand-700 pt-5">
+            {p.items.map((item) => <li>{item}</li>)}
+          </ul>
         </div>
-        <img src={`/art/${lead.data.art}.webp`} alt="" width="520" height="520" loading="lazy" class="mx-auto w-full max-w-72" />
-      </a>
-    )}
-    <div class="mt-6 grid gap-6 md:grid-cols-2">
-      {rest.map((s) => (
-        <a href={`/services/${s.id}`} data-cta={`home-service-${s.id}`} class="slab group grid grid-cols-[1fr_7rem] items-center gap-4 p-6 transition-[translate,box-shadow] duration-300 ease-premium hover:-translate-y-1 hover:shadow-lift sm:grid-cols-[1fr_10rem] sm:p-8">
-          <div>
-            <h3 class="text-2xl font-bold">{s.data.name}</h3>
-            <p class="mt-2">{s.data.summary}</p>
-            {s.data.price && <p class="mt-2 font-semibold text-ink">{s.data.price}</p>}
-            <span class="link mt-4 inline-block">Details</span>
-          </div>
-          <img src={`/art/${s.data.art}.webp`} alt="" width="520" height="520" loading="lazy" class="w-full" />
-        </a>
       ))}
     </div>
   </section>
 
-  <!-- Calculator -->
-  <section class="py-20 sm:py-28">
-    <div class="wrap">
-      <h2 class="max-w-2xl text-display font-bold">What are missed calls costing you?</h2>
-      <p class="mt-4 mb-10 max-w-xl text-lg">Move the sliders to match your business.</p>
-      <Calculator />
-    </div>
+  <!-- Offerings, one file each in src/content/services -->
+  <section id="offerings" class="wrap py-16 sm:py-24">
+    <h2 class="mb-4 text-display">Ready-built offerings</h2>
+    <p class="mb-10 max-w-xl text-lg">Defined work with a defined scope. Most engagements start with one.</p>
+    <Offerings />
   </section>
 
-  <!-- Setup: a real sequence, so it is numbered -->
-  <section class="wrap py-20 sm:py-28">
-    <h2 class="text-display font-bold">How setup works</h2>
-    <ol class="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-      {steps.map(([title, text], i) => (
-        <li class="relative">
-          <span class="flex size-14 items-center justify-center rounded-full bg-raised font-serif text-2xl font-bold text-brand-700 shadow-card" aria-hidden="true">{i + 1}</span>
-          {i < steps.length - 1 && <span class="absolute left-16 right-0 top-7 hidden h-1.5 rounded-full shadow-well lg:block" aria-hidden="true" />}
-          <h3 class="mt-5 text-xl font-bold">{title}</h3>
-          <p class="mt-2">{text}</p>
+  <!-- Approach: a real sequence, so it is numbered -->
+  <section id="approach" class="wrap py-16 sm:py-24">
+    <h2 class="text-display">How an engagement runs</h2>
+    <ol class="mt-12 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+      {STEPS.map((s, i) => (
+        <li class="border-t-2 border-brand-700 pt-5">
+          <span class="font-serif text-2xl text-brand-700" aria-hidden="true">{['I', 'II', 'III', 'IV'][i]}</span>
+          <h3 class="mt-2 text-2xl">{s.title}</h3>
+          <p class="mt-3">{s.text}</p>
         </li>
       ))}
     </ol>
   </section>
 
-  <!-- Who and data -->
-  <section class="wrap grid gap-6 lg:grid-cols-2">
-    <div class="slab p-8 sm:p-10">
-      <h2 class="text-3xl font-bold">A named person, close by</h2>
-      <p class="mt-4 text-lg">LeTrain AI is run by Andre LeTren in {SITE.location}. You talk to the person who sets up your system.</p>
-      <a href="/about" class="link mt-6 inline-block">About Andre</a>
-    </div>
-    <div class="slab p-8 sm:p-10">
-      <h2 class="text-3xl font-bold">Your business, your data</h2>
-      <p class="mt-4 text-lg">Your number and customer list stay yours. We tell you every service that touches your data. Nothing is sent in your name that you haven’t approved.</p>
-      <a href="/trust" class="link mt-6 inline-block">How we handle data</a>
+  <!-- Cost of manual work -->
+  <section class="wrap py-16 sm:py-24">
+    <h2 class="mb-4 text-display">What manual work costs you</h2>
+    <p class="mb-10 max-w-xl text-lg">Set the two figures to match your business.</p>
+    <Calculator />
+  </section>
+
+  <!-- The firm -->
+  <section id="firm" class="wrap grid gap-10 py-16 sm:py-24 lg:grid-cols-[1fr_1.6fr]">
+    <h2 class="text-display">The firm</h2>
+    <div>
+      <p class="max-w-2xl font-serif text-2xl leading-snug text-ink sm:text-3xl">LeTrain is led by Andre LeTren from {SITE.location}. You deal directly with the person responsible for the work.</p>
+      <div class="mt-8 grid gap-8 sm:grid-cols-2">
+        <p>Your data, your accounts and your customer list stay yours. Nothing is sent in your name that you haven’t approved.</p>
+        <p class="flex flex-col items-start gap-3"><a href="/about" class="link">About the firm</a><a href="/trust" class="link">How we handle data</a></p>
+      </div>
     </div>
   </section>
 
   <!-- Questions -->
-  <section class="wrap grid gap-10 pt-20 sm:pt-28 lg:grid-cols-[1fr_1.5fr]">
-    <h2 class="text-display font-bold">Fair questions</h2>
-    <div class="space-y-3">
+  <section class="wrap grid gap-10 pt-16 sm:pt-24 lg:grid-cols-[1fr_1.6fr]">
+    <h2 class="text-display">Questions</h2>
+    <div class="border-t border-hairline">
       {questions.map(([q, a]) => (
-        <details class="slab faq">
-          <summary>{q}</summary>
-          <p>{a}</p>
-        </details>
+        <details class="faq border-b border-hairline"><summary>{q}</summary><p>{a}</p></details>
       ))}
     </div>
   </section>
 
   <ClosingCta />
 </BaseLayout>
-
-<style>
-  .hero-art { animation: settle 1.1s var(--ease-premium) both; }
-  @keyframes settle { from { translate: 0 28px; scale: .97; } }
-  @media (prefers-reduced-motion: reduce) { .hero-art { animation: none; } }
-</style>

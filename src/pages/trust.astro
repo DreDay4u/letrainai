@@ -14,20 +14,20 @@ const rules = [
 const services = [
   ['Cloudflare', 'Delivers and protects this website.'],
   ['Our own database', 'A self-hosted Supabase server holds form requests, assessment results and site events.'],
-  ['Stripe', 'Takes payment for the paid AI report. We never see your card number.'],
+  ['Stripe', 'Takes payment for the paid report. We never see your card number.'],
   ['An outside AI provider', 'Reads your assessment answers to write your results.'],
 ];
 ---
 
 <BaseLayout title="Your data — LeTrain AI" description="How LeTrain AI handles your number, your customers and your data, and which services touch it.">
   <section class="wrap max-w-4xl! py-12 sm:py-20">
-    <h1 class="text-hero font-extrabold">Your business, your data.</h1>
+    <h1 class="text-hero font-medium">Your business, your data.</h1>
     <dl class="mt-12 space-y-5">
       {rules.map(([t, d]) => (
         <div class="slab p-7"><dt class="font-serif text-2xl font-bold text-ink">{t}</dt><dd class="mt-2 text-lg">{d}</dd></div>
       ))}
     </dl>
-    <h2 class="mt-20 text-display font-bold">What touches data on this website</h2>
+    <h2 class="mt-20 text-display font-medium">What touches data on this website</h2>
     <dl class="mt-8 divide-y divide-hairline">
       {services.map(([t, d]) => (
         <div class="grid gap-1 py-5 sm:grid-cols-[14rem_1fr]"><dt class="font-semibold text-ink">{t}</dt><dd>{d}</dd></div>

@@ -2,7 +2,6 @@
 name: Win-Back and Follow-Up
 summary: Past customers and open quotes hear from you again, with messages you approve.
 order: 3
-art: return
 problem: You already paid to win these customers and send these quotes. Then nobody followed up.
 outcome: Past customers and open estimates come back, and you see who books.
 demo: A short three-message sequence written for your trade, which you read and approve first.

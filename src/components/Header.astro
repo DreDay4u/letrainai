@@ -1,42 +1,66 @@
 ---
 import { SITE } from '../config/site';
 
-const navLinks = [
-  { href: '/how-it-works', label: 'How it works' },
-  { href: '/services', label: 'Services' },
-  { href: '/about', label: 'About' },
+// `section` is the homepage block the link tracks while you scroll.
+const links = [
+  { href: '/#capabilities', section: 'capabilities', label: 'Capabilities' },
+  { href: '/#offerings', section: 'offerings', label: 'Offerings', page: '/services' },
+  { href: '/#approach', section: 'approach', label: 'Approach', page: '/how-it-works' },
+  { href: '/#firm', section: 'firm', label: 'The firm', page: '/about' },
 ];
 const path = Astro.url.pathname.replace(/(.+)\/$/, '$1');
+const current = (l: (typeof links)[number]) => (l.page && path.startsWith(l.page) ? 'page' : undefined);
 ---
 
-<header class="sticky top-0 z-50 bg-canvas/95 backdrop-blur-sm print:hidden">
-  <nav class="wrap flex h-18 items-center justify-between" aria-label="Main">
-    <a href="/" class="flex items-center gap-2.5 font-serif text-xl font-bold tracking-tight text-ink">
-      <svg class="size-8" viewBox="0 0 32 32" aria-hidden="true">
-        <rect width="32" height="32" rx="10" fill="#046a4b" />
-        <path d="M8 21c4 0 4-6 8-6s4 6 8 6" fill="none" stroke="#e6eaed" stroke-width="3.2" stroke-linecap="round" />
-        <circle cx="16" cy="9.5" r="3" fill="#a9ebcf" />
+<header class="fixed inset-x-0 top-2 z-50 px-3 print:hidden" data-header>
+  <nav class="site-nav mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-3 sm:px-5" aria-label="Main">
+    <a href="/" class="flex items-center gap-2.5 font-serif text-2xl font-medium text-ink">
+      <svg class="size-7" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="5" fill="#046a4b" />
+        <path d="M8 24V18h4v6M14 24V13h4v11M20 24V8h4v16" fill="#e6eaed" />
       </svg>
-      LeTrain AI
+      LeTrain
     </a>
 
-    <div class="hidden items-center gap-8 md:flex">
-      {navLinks.map((link) => (
-        <a href={link.href} aria-current={path === link.href ? 'page' : undefined} class="font-medium text-body underline-offset-8 hover:text-ink hover:underline aria-[current=page]:text-ink aria-[current=page]:underline">{link.label}</a>
-      ))}
-      <a href={SITE.cta.href} data-cta="header-test-desktop" class="btn btn-sm">{SITE.cta.label}</a>
+    <div class="hidden items-center gap-8 text-[0.9375rem] lg:flex">
+      {links.map((l) => <a href={l.href} class="nav-link" data-section={l.section} aria-current={current(l)}>{l.label}</a>)}
+      <a href={SITE.cta.href} data-cta="header-consultation-desktop" class="btn btn-sm">{SITE.cta.label}</a>
     </div>
 
-    <details class="relative md:hidden">
-      <summary class="flex size-11 cursor-pointer list-none items-center justify-center rounded-full text-ink [&::-webkit-details-marker]:hidden" aria-label="Menu">
-        <svg class="size-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" /></svg>
+    <details class="relative lg:hidden" data-menu>
+      <summary class="flex size-11 cursor-pointer list-none items-center justify-center rounded-md text-ink [&::-webkit-details-marker]:hidden" aria-label="Menu">
+        <svg class="size-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
       </summary>
-      <div class="slab absolute right-0 top-full mt-2 w-60 p-2">
-        {navLinks.map((link) => (
-          <a href={link.href} class="block rounded-md px-4 py-3 font-medium text-ink hover:bg-surface">{link.label}</a>
-        ))}
-        <a href={SITE.cta.href} data-cta="header-test-mobile" class="btn mt-2 w-full">{SITE.cta.label}</a>
+      <div class="slab absolute right-0 top-full mt-3 w-64 p-2">
+        {links.map((l) => <a href={l.href} class="block rounded-md px-4 py-3 font-medium text-ink hover:bg-surface-deep">{l.label}</a>)}
+        <a href={SITE.cta.href} data-cta="header-consultation-mobile" class="btn mt-2 w-full">{SITE.cta.label}</a>
       </div>
     </details>
   </nav>
 </header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]')!;
+  const links = [...header.querySelectorAll<HTMLAnchorElement>('.nav-link')];
+  const sections = links
+    .map((a) => document.getElementById(a.dataset.section!))
+    .filter((s): s is HTMLElement => !!s);
+
+  const onScroll = () => {
+    header.toggleAttribute('data-scrolled', window.scrollY > 24);
+    if (!sections.length) return;
+    // The current section is the last one whose top has passed the upper third.
+    const here = sections.filter((s) => s.getBoundingClientRect().top < window.innerHeight / 3).at(-1);
+    links.forEach((a) => {
+      if (here && a.dataset.section === here.id) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const menu = header.querySelector<HTMLDetailsElement>('[data-menu]')!;
+  menu.addEventListener('click', (e) => {
+    if ((e.target as Element).closest('a')) menu.open = false;
+  });
+</script>

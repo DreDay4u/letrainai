@@ -26,7 +26,7 @@ Push to `main` → GitHub → Coolify webhook → container rebuild → `/api/he
 
 - `/assessment` — 5-question AI assessment; email captured at start (`/api/assessment/start`), completion upserts the same row (`/api/assessment`)
 - `/test` — free Lead Response Test request (stored in `contact_leads` and emailed through AWS SES; see the `LEAD_ALERT_*` variables in `.env.example`)
-- `/contact` — lead form (`contact_leads`)
+- `/consultation` — consultation request form (`contact_leads`, emailed through AWS SES); `/contact` redirects here
 - `/api/health`, `/api/events` — healthcheck + analytics ingest
 - DB schema changes: `supabase/migrations/*.sql`, applied manually to the self-hosted instance (verified pre-apply on empty/low-risk tables)
 

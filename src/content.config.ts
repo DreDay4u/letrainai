@@ -42,7 +42,6 @@ const services = defineCollection({
       name: z.string(),
       summary: z.string(),
       order: z.number().default(99),
-      art: z.enum(['reply', 'review', 'return']).default('reply'),
       problem: z.string(),
       outcome: z.string(),
       demo: z.string(),

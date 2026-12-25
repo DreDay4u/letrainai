@@ -15,15 +15,6 @@ export default config({
         name: fields.slug({ name: { label: 'Name' } }),
         summary: fields.text({ label: 'One-line summary' }),
         order: fields.integer({ label: 'Order (1 is shown largest)', defaultValue: 99 }),
-        art: fields.select({
-          label: 'Artwork',
-          options: [
-            { label: 'Reply bubble', value: 'reply' },
-            { label: 'Stars', value: 'review' },
-            { label: 'Return arrow', value: 'return' },
-          ],
-          defaultValue: 'reply',
-        }),
         problem: fields.text({ label: 'Problem', multiline: true }),
         outcome: fields.text({ label: 'Outcome', multiline: true }),
         demo: fields.text({ label: '30-second demo', multiline: true }),

@@ -11,12 +11,12 @@ const TIMEOUT_MS = 6_000;
  */
 export async function sendLeadAlert(lead: ContactLead): Promise<boolean> {
   const from = process.env.LEAD_ALERT_FROM;
-  const to = (process.env.LEAD_ALERT_TO ?? "")
+  const to = (process.env.LEAD_ALERT_TO || "andre@letrainai.com")
     .split(",")
     .map((a) => a.trim())
     .filter(Boolean);
   const region = process.env.AWS_REGION;
-  if (!from || !to.length || !region) {
+  if (!from || !region) {
     console.warn("[lead-alert] not configured, no email sent");
     return false;
   }

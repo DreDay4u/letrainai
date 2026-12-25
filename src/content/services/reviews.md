@@ -2,7 +2,6 @@
 name: Reviews and Visibility
 summary: Every finished job gets the same friendly review request. Once a month you see how you show up.
 order: 2
-art: review
 problem: Your best work doesn't show when people search, because nobody had time to ask for the review.
 outcome: Steady, genuine reviews and a plain monthly view of how you appear on Google.
 demo: A finished job sends one friendly request. The monthly report shows what came in.

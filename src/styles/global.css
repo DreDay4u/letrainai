@@ -2,8 +2,8 @@
 @import "tw-animate-css";
 
 /* Self-hosted fonts (fontsource). */
-@import "@fontsource-variable/bricolage-grotesque";
-@import "@fontsource-variable/figtree";
+@import "@fontsource-variable/newsreader";
+@import "@fontsource-variable/public-sans";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -65,27 +65,27 @@
   --color-input: var(--color-hairline);
   --color-ring: var(--color-brand-600);
 
-  --font-sans: 'Figtree Variable', system-ui, sans-serif;
-  --font-serif: 'Bricolage Grotesque Variable', system-ui, sans-serif; /* display face */
-  --font-mono: 'Figtree Variable', system-ui, sans-serif;
+  --font-sans: 'Public Sans Variable', system-ui, sans-serif;
+  --font-serif: 'Newsreader Variable', Georgia, serif; /* display face */
+  --font-mono: 'Public Sans Variable', system-ui, sans-serif;
   --font-heading: var(--font-serif);
 
-  --text-hero: clamp(2.75rem, 5.6vw, 4.75rem);
+  --text-hero: clamp(2.75rem, 5.4vw, 4.5rem);
   --text-hero--line-height: 1;
-  --text-hero--letter-spacing: -0.035em;
+  --text-hero--letter-spacing: -0.02em;
   --text-display: clamp(2rem, 3.6vw, 3.25rem);
   --text-display--line-height: 1.05;
-  --text-display--letter-spacing: -0.025em;
+  --text-display--letter-spacing: -0.015em;
 
   --container-site: 72rem;
   --container-prose: 46rem;
 
-  --radius: 0.875rem;
-  --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.5rem;
-  --radius-2xl: 2rem;
+  --radius: 0.375rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.3125rem;
+  --radius-lg: 0.375rem;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.625rem;
 
   /* One light source, top left. */
   --shadow-card: -6px -6px 14px rgb(255 255 255 / .85), 7px 7px 18px rgb(148 162 176 / .48);
@@ -140,8 +140,8 @@
   h1, h2, h3, h4 {
     font-family: var(--font-serif);
     color: var(--color-ink);
-    font-weight: 700;
-    letter-spacing: -0.025em;
+    font-weight: 500;
+    letter-spacing: -0.012em;
     line-height: 1.08;
     text-wrap: balance;
   }
@@ -169,8 +169,8 @@
   /* Pressable pill: raised, presses in */
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-    min-height: 3rem; padding: .7rem 1.6rem; border-radius: 999px; border: 0; cursor: pointer;
-    font-weight: 650; font-size: 1rem; line-height: 1.2; text-align: center;
+    min-height: 3rem; padding: .7rem 1.6rem; border-radius: var(--radius-md); border: 0; cursor: pointer;
+    font-weight: 600; font-size: .9375rem; letter-spacing: .01em; line-height: 1.2; text-align: center;
     background: var(--color-brand-700); color: #fff; box-shadow: var(--shadow-card);
     transition: translate .18s var(--ease-premium), box-shadow .18s var(--ease-premium), background-color .18s;
   }
@@ -206,3 +206,12 @@
 /* Older pages draw cards as bordered surface boxes: give them the same relief. */
 main :is(.rounded-lg, .rounded-md).border.bg-surface { background: var(--color-raised); border-color: transparent; border-radius: var(--radius-xl); box-shadow: var(--shadow-card); }
 main .rounded-lg.border-2.border-accent.bg-surface { background: var(--color-raised); border-radius: var(--radius-xl); box-shadow: var(--shadow-lift); }
+
+/* Floating header: flat at the top of a page, a raised bar once you move. */
+.site-nav { transition: box-shadow .35s var(--ease-premium), background-color .35s, height .35s var(--ease-premium); border-radius: var(--radius-xl); }
+[data-scrolled] .site-nav { background: rgb(230 234 237 / .94); backdrop-filter: blur(10px); box-shadow: var(--shadow-lift); height: 3.5rem; }
+.nav-link { position: relative; padding-block: .4rem; font-weight: 500; color: var(--color-body); }
+.nav-link::after { content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 2px; background: var(--color-brand-700); scale: 0 1; transition: scale .3s var(--ease-premium); }
+.nav-link:hover::after, .nav-link[aria-current]::after { scale: 1 1; }
+.nav-link[aria-current] { color: var(--color-ink); }
+main [id] { scroll-margin-top: 6rem; }

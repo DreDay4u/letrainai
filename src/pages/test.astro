@@ -7,14 +7,13 @@ import { SITE } from '../config/site';
 <BaseLayout title="Free Lead Response Test — LeTrain AI" description="Ask us to test how your business answers a missed call or web form, and see what a customer gets back.">
   <section class="wrap grid items-start gap-12 py-12 sm:py-20 lg:grid-cols-[1fr_1.1fr]">
     <div>
-      <h1 class="text-hero font-extrabold">Free Lead Response Test</h1>
+      <h1 class="text-hero font-medium">Free Lead Response Test</h1>
       <p class="mt-6 max-w-lg text-xl">We contact your business the way a customer would, then show you what happened.</p>
       <ul class="mt-8 space-y-3 text-lg">
         <li>Did anyone pick up?</li>
         <li>If not, what did the caller hear or get back?</li>
         <li>How long did a reply take?</li>
       </ul>
-      <img src="/art/reply.webp" alt="" width="520" height="520" class="mt-6 hidden w-64 lg:block" />
     </div>
 
     <form id="test-form" class="slab space-y-5 p-6 sm:p-10">
@@ -41,7 +40,7 @@ import { SITE } from '../config/site';
     </form>
 
     <div id="test-done" class="slab p-10" tabindex="-1" hidden>
-      <h2 class="text-3xl font-bold">Request received.</h2>
+      <h2 class="text-3xl font-medium">Request received.</h2>
       <p class="mt-4 text-lg">We’ll email you to arrange the test. Questions? <a class="link" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
       <a href="/how-it-works" class="btn btn-soft mt-8">See how setup works</a>
     </div>

@@ -1,34 +1,29 @@
 ---
 export const prerender = true;
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ThreadDemo from '../components/ThreadDemo.astro';
 import ClosingCta from '../components/ClosingCta.astro';
+import { STEPS } from '../config/site';
 
-const steps = [
-  { title: 'We test how you respond today', we: 'Call and message the way a customer would, and write down what happens.', you: 'Say yes to the test.' },
-  { title: 'We set it up on your number', we: 'Connect replies, follow-up and booking to what you already use.', you: 'Keep your number. Learn no new software.' },
-  { title: 'You approve every message', we: 'Write the messages for your trade.', you: 'Read, change and approve them.' },
-  { title: 'We check it monthly', we: 'Test your lead line again and send you the numbers.', you: 'Judge it on replies and bookings.' },
+const you = [
+  'Walk us through a normal week.',
+  'Agree the scope before anything is built.',
+  'Test it and approve what goes live.',
+  'Judge it on the numbers.',
 ];
 ---
 
-<BaseLayout title="How it works — LeTrain AI" description="Test, set up, approve, check: how LeTrain AI sets up and runs your replies and follow-up.">
-  <section class="wrap grid items-center gap-12 pt-12 pb-16 sm:pt-20 lg:grid-cols-[1.2fr_1fr]">
-    <div>
-      <h1 class="text-hero font-extrabold">You do the work. We catch the calls.</h1>
-      <p class="mt-6 max-w-lg text-xl">Four steps, and you approve what goes out before anything is sent.</p>
-    </div>
-    <ThreadDemo />
-  </section>
-  <section class="bg-surface py-16 sm:py-24">
-    <ol class="wrap max-w-4xl! space-y-6">
-      {steps.map((s, i) => (
-        <li class="slab grid gap-5 p-6 sm:grid-cols-[4rem_1fr] sm:p-9">
-          <span class="flex size-14 items-center justify-center rounded-full bg-raised font-serif text-2xl font-bold text-brand-700 shadow-card" aria-hidden="true">{i + 1}</span>
+<BaseLayout title="Approach — LeTrain AI" description="Assess, design, build, operate: how a LeTrain engagement runs and what you do at each stage.">
+  <section class="wrap max-w-4xl! pt-12 sm:pt-20">
+    <h1 class="text-hero">Assess, design, build, operate.</h1>
+    <p class="mt-6 max-w-lg text-xl">Every engagement runs in this order, and you approve before anything goes live.</p>
+    <ol class="mt-14 space-y-6">
+      {STEPS.map((s, i) => (
+        <li class="slab grid gap-4 p-7 sm:grid-cols-[4rem_1fr] sm:p-10">
+          <span class="font-serif text-3xl text-brand-700" aria-hidden="true">{['I', 'II', 'III', 'IV'][i]}</span>
           <div>
-            <h2 class="text-2xl font-bold">{s.title}</h2>
-            <p class="mt-3"><strong class="text-ink">We</strong>: {s.we}</p>
-            <p class="mt-1"><strong class="text-brand-700">You</strong>: {s.you}</p>
+            <h2 class="text-3xl">{s.title}</h2>
+            <p class="mt-3 text-lg">{s.text}</p>
+            <p class="mt-4 border-t border-hairline pt-4"><strong class="text-ink">Your part:</strong> {you[i]}</p>
           </div>
         </li>
       ))}
