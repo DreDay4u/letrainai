@@ -1,0 +1,39 @@
+---
+export const prerender = true;
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ClosingCta from '../components/ClosingCta.astro';
+import { SITE } from '../config/site';
+
+const rules = [
+  ['Yours stays yours', 'Your number and customer list belong to you.'],
+  ['You approve first', 'Nothing is sent in your name that you haven’t approved.'],
+  ['Opting out is easy', 'Anyone who asks us to stop stops hearing from the system.'],
+  ['Automation says so', 'If a voice agent answers, it says it is automated. Any recording is disclosed.'],
+  ['Leaving', 'Cancel with 30 days’ notice. Ask us to delete your data when you go.'],
+];
+const services = [
+  ['Cloudflare', 'Delivers and protects this website.'],
+  ['Our own database', 'A self-hosted Supabase server holds form requests, assessment results and site events.'],
+  ['Stripe', 'Takes payment for the paid AI report. We never see your card number.'],
+  ['DeepSeek', 'An outside AI provider that reads your assessment answers to write your results.'],
+];
+---
+
+<BaseLayout title="Your data — LeTrain AI" description="How LeTrain AI handles your number, your customers and your data, and which services touch it.">
+  <section class="wrap max-w-4xl! py-12 sm:py-20">
+    <h1 class="text-hero font-extrabold">Your business, your data.</h1>
+    <dl class="mt-12 space-y-5">
+      {rules.map(([t, d]) => (
+        <div class="slab p-7"><dt class="font-serif text-2xl font-bold text-ink">{t}</dt><dd class="mt-2 text-lg">{d}</dd></div>
+      ))}
+    </dl>
+    <h2 class="mt-20 text-display font-bold">What touches data on this website</h2>
+    <dl class="mt-8 divide-y divide-hairline">
+      {services.map(([t, d]) => (
+        <div class="grid gap-1 py-5 sm:grid-cols-[14rem_1fr]"><dt class="font-semibold text-ink">{t}</dt><dd>{d}</dd></div>
+      ))}
+    </dl>
+    <p class="mt-6">A customer service you buy from us gets its own written list before setup. Questions: <a class="link" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+  </section>
+  <ClosingCta />
+</BaseLayout>

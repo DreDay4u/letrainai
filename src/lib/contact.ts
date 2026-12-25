@@ -105,9 +105,8 @@ export interface ContactPersistResult {
 }
 
 /**
- * Persist the lead to Supabase (best-effort — a DB failure must never
- * lose the user's submission; the response stays successful, exactly as
- * legacy behaved). Fires lead_created analytics on a successful insert.
+ * Persist the lead to Supabase. Never throws: a null insertedId tells the
+ * caller the lead was not stored. Fires lead_created analytics on a successful insert.
  */
 export async function persistContactLead(
   lead: ContactLead
@@ -151,3 +150,5 @@ export const CONTACT_SUCCESS_MESSAGE =
   "We received your message. We'll get back to you within 24 hours.";
 export const CONTACT_RATE_LIMIT_MESSAGE =
   "Too many submissions. Please try again later.";
+export const CONTACT_FAILED_MESSAGE =
+  "That didn’t send. Please email hello@letrainai.com instead.";

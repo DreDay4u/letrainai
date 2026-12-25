@@ -5,10 +5,10 @@ import { actions } from "astro:actions";
 import { track } from "@/lib/analytics/client";
 
 const SERVICES = [
-  "AI Automation",
-  "AI-Enhanced Website",
-  "AI Consulting",
-  "Workflow Automation",
+  "Never Miss a Lead",
+  "Reviews and Visibility",
+  "Win-Back and Follow-Up",
+  "Something else",
   "Not sure yet",
 ] as const;
 
@@ -117,15 +117,12 @@ export default function ContactForm() {
   };
 
   return (
-    <main className="bg-canvas text-body">
+    <div className="text-body">
       {/* Header — left-biased */}
       <div className="px-6 py-16 sm:py-24 pb-10 sm:pb-14 pt-24 sm:pt-32"><div className="mx-auto w-full max-w-3xl">
         <div className="border-b border-hairline pb-12">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted mb-6">
-            Contact
-          </p>
           <h1 className="font-serif text-4xl sm:text-5xl text-ink leading-[1.05] max-w-2xl">
-            Let&apos;s Talk About Your AI Future
+            Tell us what you’re losing time on
           </h1>
           <p className="mt-6 text-lg text-muted max-w-xl">
             We respond within 24 hours. No sales pressure.
@@ -140,7 +137,7 @@ export default function ContactForm() {
           <aside className="lg:col-span-4">
             {/* Assessment nudge */}
             <div className="border border-hairline rounded-lg p-5 mb-8 bg-surface">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted mb-2">
+              <p className="text-sm font-semibold text-ink mb-2">
                 Prefer to assess first?
               </p>
               <p className="text-body text-sm leading-relaxed">
@@ -157,26 +154,26 @@ export default function ContactForm() {
             {/* Contact details */}
             <dl className="space-y-5 mb-10">
               <div>
-                <dt className="font-mono text-xs uppercase tracking-[0.2em] text-muted mb-1">
+                <dt className="text-sm font-semibold text-ink mb-1">
                   Email
                 </dt>
                 <dd>
                   <a
-                    href="mailto:andre@letrainai.com"
+                    href="mailto:hello@letrainai.com"
                     className="text-ink text-base underline-offset-4 hover:underline"
                   >
-                    andre@letrainai.com
+                    hello@letrainai.com
                   </a>
                 </dd>
               </div>
               <div>
-                <dt className="font-mono text-xs uppercase tracking-[0.2em] text-muted mb-1">
+                <dt className="text-sm font-semibold text-ink mb-1">
                   Location
                 </dt>
                 <dd className="text-ink text-base">Capitol Heights, MD</dd>
               </div>
               <div>
-                <dt className="font-mono text-xs uppercase tracking-[0.2em] text-muted mb-1">
+                <dt className="text-sm font-semibold text-ink mb-1">
                   Hours
                 </dt>
                 <dd className="text-ink text-base">
@@ -187,7 +184,7 @@ export default function ContactForm() {
 
             {/* Trust elements */}
             <div className="border-t border-hairline pt-6">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted mb-4">
+              <p className="text-sm font-semibold text-ink mb-4">
                 What to expect
               </p>
               <ul className="space-y-3">
@@ -223,7 +220,7 @@ export default function ContactForm() {
                 )}
                 {/* Progress indicator */}
                 <div className="flex items-center justify-between mb-8">
-                  <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
+                  <p className="text-sm font-semibold text-ink">
                     Step {step} of 3
                   </p>
                   <div className="flex gap-2" aria-hidden="true">
@@ -308,7 +305,7 @@ export default function ContactForm() {
           </div>
         </div>
       </div></div>
-    </main>
+    </div>
   );
 }
 
@@ -397,7 +394,7 @@ function Step2({
             type="text"
             value={industry}
             onChange={(e) => onChange("industry", e.target.value)}
-            placeholder="e.g. Healthcare, Real Estate, SaaS"
+            placeholder="e.g. HVAC, electrical, garage doors"
             className="w-full rounded-lg border border-hairline bg-canvas px-4 py-3 font-sans text-base text-ink placeholder:text-muted/60 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent transition-colors"
           />
         </Field>
@@ -510,7 +507,7 @@ function Field({
 }) {
   return (
     <div>
-      <label className="flex items-center gap-1 font-mono text-xs uppercase tracking-[0.2em] text-muted mb-2">
+      <label className="flex items-center gap-1 text-sm font-semibold text-ink mb-2">
         {label}
         {required && <span className="text-accent">*</span>}
       </label>

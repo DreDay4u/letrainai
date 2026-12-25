@@ -33,4 +33,28 @@ const caseStudies = defineCollection({
     .strict(),
 });
 
-export const collections = { posts, caseStudies };
+// One file per service in src/content/services/. Adding a file adds it to the
+// homepage, /services and the sitemap, and gives it its own page.
+const services = defineCollection({
+  loader: glob({ base: './src/content/services', pattern: '*.md' }),
+  schema: z
+    .object({
+      name: z.string(),
+      summary: z.string(),
+      order: z.number().default(99),
+      art: z.enum(['reply', 'review', 'return']).default('reply'),
+      problem: z.string(),
+      outcome: z.string(),
+      demo: z.string(),
+      includes: z.array(z.string()),
+      youDo: z.array(z.string()).default([]),
+      limits: z.array(z.string()).default([]),
+      faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+      // Leave out until the price is decided; nothing is shown without it.
+      price: z.string().optional(),
+      draft: z.boolean().default(false),
+    })
+    .strict(),
+});
+
+export const collections = { posts, caseStudies, services };

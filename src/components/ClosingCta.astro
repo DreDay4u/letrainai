@@ -1,0 +1,13 @@
+---
+import { SITE } from '../config/site';
+interface Props { title?: string }
+const { title = 'Find out what your callers hear tonight.' } = Astro.props;
+---
+
+<section class="wrap py-20 sm:py-28">
+  <div class="slab slab-forest px-6 py-14 text-center sm:px-12 sm:py-20">
+    <h2 class="mx-auto max-w-2xl text-display font-bold">{title}</h2>
+    <p class="mx-auto mt-5 max-w-lg text-lg">The free Lead Response Test tries your lead line and tells you what a customer gets back.</p>
+    <a href={SITE.cta.href} data-cta="closing-test" class="btn btn-sand mt-8">{SITE.cta.label}</a>
+  </div>
+</section>

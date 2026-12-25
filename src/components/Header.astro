@@ -1,37 +1,41 @@
 ---
+import { SITE } from '../config/site';
+
 const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/services", label: "Services" },
-  { href: "/about", label: "About" },
-  { href: "/case-studies", label: "Case Studies" },
-  { href: "/assessment", label: "Assessment" },
-  { href: "/blog", label: "Blog" },
-  { href: "/faq", label: "FAQ" },
+  { href: '/how-it-works', label: 'How it works' },
+  { href: '/services', label: 'Services' },
+  { href: '/about', label: 'About' },
 ];
+const path = Astro.url.pathname.replace(/(.+)\/$/, '$1');
 ---
 
-<header class="sticky top-0 z-50 border-b border-hairline bg-canvas/95 backdrop-blur-sm print:hidden">
-  <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-    <a href="/" class="text-xl font-medium text-ink" style="font-family: var(--font-serif);">LeTrainAI</a>
+<header class="sticky top-0 z-50 bg-canvas/95 backdrop-blur-sm print:hidden">
+  <nav class="wrap flex h-18 items-center justify-between" aria-label="Main">
+    <a href="/" class="flex items-center gap-2.5 font-serif text-xl font-bold tracking-tight text-ink">
+      <svg class="size-8" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="10" fill="#1f3d34" />
+        <path d="M8 21c4 0 4-6 8-6s4 6 8 6" fill="none" stroke="#e6cba2" stroke-width="3.2" stroke-linecap="round" />
+        <circle cx="16" cy="9.5" r="3" fill="#dd9660" />
+      </svg>
+      LeTrain AI
+    </a>
 
     <div class="hidden items-center gap-8 md:flex">
       {navLinks.map((link) => (
-        <a href={link.href} class="text-sm text-body transition-colors hover:text-ink">{link.label}</a>
+        <a href={link.href} aria-current={path === link.href ? 'page' : undefined} class="font-medium text-body underline-offset-8 hover:text-ink hover:underline aria-[current=page]:text-ink aria-[current=page]:underline">{link.label}</a>
       ))}
-      <a href="/assessment" data-cta="header-cta-desktop" class="inline-flex h-9 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-hover">
-        Start my assessment
-      </a>
+      <a href={SITE.cta.href} data-cta="header-test-desktop" class="btn btn-sm">{SITE.cta.label}</a>
     </div>
 
-    <details class="md:hidden relative">
-      <summary class="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-md text-body [&::-webkit-details-marker]:hidden" aria-label="Toggle menu">
-        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
+    <details class="relative md:hidden">
+      <summary class="flex size-11 cursor-pointer list-none items-center justify-center rounded-full text-ink [&::-webkit-details-marker]:hidden" aria-label="Menu">
+        <svg class="size-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" /></svg>
       </summary>
-      <div class="absolute right-0 top-full mt-2 w-56 rounded-md border border-hairline bg-canvas py-2 shadow-lg">
+      <div class="slab absolute right-0 top-full mt-2 w-60 p-2">
         {navLinks.map((link) => (
-          <a href={link.href} class="block px-4 py-2 text-sm text-body hover:bg-surface hover:text-ink">{link.label}</a>
+          <a href={link.href} class="block rounded-md px-4 py-3 font-medium text-ink hover:bg-surface">{link.label}</a>
         ))}
-        <a href="/assessment" data-cta="header-cta-mobile" class="mt-2 block border-t border-hairline px-4 py-3 text-sm font-medium text-accent">Start my assessment</a>
+        <a href={SITE.cta.href} data-cta="header-test-mobile" class="btn mt-2 w-full">{SITE.cta.label}</a>
       </div>
     </details>
   </nav>

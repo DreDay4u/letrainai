@@ -1,0 +1,56 @@
+---
+// An example of the missed-call moment. Everything here is labelled as an
+// example: no real business, customer or result.
+const lines = [
+  { who: 'note', text: 'Missed call, 7:40 pm' },
+  { who: 'biz', text: "Sorry we missed you, this is your heating company. What's going on?" },
+  { who: 'them', text: 'No heat upstairs since this afternoon.' },
+  { who: 'biz', text: 'We can come tomorrow. Does 8 to 10 or 1 to 3 work?' },
+  { who: 'them', text: '8 to 10 please.' },
+  { who: 'note', text: 'Booked. You get the address and the problem.' },
+];
+---
+
+<div class="slab mx-auto w-full max-w-md p-4 sm:p-6" data-thread>
+  <p class="mb-4 text-sm font-semibold text-muted">Example conversation</p>
+  <ol class="flex min-h-[25rem] flex-col gap-3">
+    {lines.map((l) => (
+      <li class:list={[
+        'max-w-[85%] rounded-2xl px-4 py-2.5 leading-snug',
+        l.who === 'biz' && 'self-end bg-forest-700 text-raised shadow-card',
+        l.who === 'them' && 'self-start bg-surface-deep text-ink shadow-card',
+        l.who === 'note' && 'self-center text-center text-sm font-semibold text-copper-700',
+      ]}>
+        <span class="sr-only">{l.who === 'biz' ? 'Your business: ' : l.who === 'them' ? 'Caller: ' : ''}</span>{l.text}
+      </li>
+    ))}
+  </ol>
+  <button type="button" class="btn btn-soft btn-sm mt-4 w-full" data-replay data-cta="thread-replay" hidden>Play it again</button>
+</div>
+
+<script>
+  // All lines are visible by default; motion only replays them.
+  const root = document.querySelector<HTMLElement>('[data-thread]');
+  if (root && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const items = [...root.querySelectorAll<HTMLElement>('li')];
+    const replay = root.querySelector<HTMLButtonElement>('[data-replay]')!;
+    let timers: number[] = [];
+    const play = () => {
+      timers.forEach(clearTimeout);
+      items.forEach((li) => li.getAnimations().forEach((a) => a.cancel()));
+      timers = [];
+      items.forEach((li, i) => {
+        li.animate(
+          [{ opacity: 0, transform: 'translateY(14px) scale(.96)' }, { opacity: 1, transform: 'none' }],
+          { duration: 500, delay: i * 850, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' },
+        );
+      });
+    };
+    const io = new IntersectionObserver(([e]) => {
+      if (e?.isIntersecting) { play(); io.disconnect(); }
+    }, { threshold: 0.35 });
+    io.observe(root);
+    replay.hidden = false;
+    replay.addEventListener('click', play);
+  }
+</script>

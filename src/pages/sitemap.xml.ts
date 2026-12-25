@@ -1,16 +1,18 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import { getServices } from '../lib/services';
 
 export const prerender = true;
 
 export const GET: APIRoute = async () => {
   const baseUrl = 'https://letrainai.com';
   const staticRoutes = [
-    '/', '/services', '/about', '/assessment', '/process',
+    '/', '/test', '/how-it-works', '/services', '/trust', '/about', '/assessment',
     '/faq', '/contact', '/blog', '/case-studies', '/pricing', '/sample-report',
   ];
   const posts = await getCollection('posts');
   const studies = await getCollection('caseStudies');
+  const services = await getServices();
 
   interface Entry {
     loc: string;
@@ -24,6 +26,11 @@ export const GET: APIRoute = async () => {
       loc: baseUrl + r,
       changefreq: r === '/' || r === '/blog' ? 'weekly' : 'monthly',
       priority: r === '/' ? '1.0' : r === '/services' || r === '/assessment' ? '0.9' : '0.7',
+    })),
+    ...services.map((s) => ({
+      loc: baseUrl + '/services/' + s.id,
+      changefreq: 'monthly',
+      priority: '0.8',
     })),
     ...posts.map((p) => ({
       loc: baseUrl + '/blog/' + p.id,

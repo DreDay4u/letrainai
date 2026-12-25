@@ -1,0 +1,47 @@
+---
+const inputs = [
+  { id: 'missed', label: 'Calls and forms you miss in a month', min: 0, max: 100, step: 1, value: 12, unit: '' },
+  { id: 'book', label: 'How many of those could have booked', min: 0, max: 100, step: 5, value: 25, unit: '%' },
+  { id: 'job', label: 'Average job value', min: 100, max: 10000, step: 50, value: 450, unit: '$' },
+];
+---
+
+<div class="slab grid gap-8 p-6 sm:p-10 lg:grid-cols-[1.25fr_1fr] lg:items-center" data-calc>
+  <div class="space-y-7">
+    {inputs.map((i) => (
+      <div>
+        <div class="flex items-baseline justify-between gap-4">
+          <label for={`calc-${i.id}`} class="font-semibold text-ink">{i.label}</label>
+          <output class="font-serif text-2xl font-bold tabular-nums text-ink" data-out={i.id} data-unit={i.unit}>
+            {i.unit === '$' ? `$${i.value.toLocaleString('en-US')}` : `${i.value}${i.unit}`}
+          </output>
+        </div>
+        <input id={`calc-${i.id}`} data-in={i.id} type="range" min={i.min} max={i.max} step={i.step} value={i.value} class="mt-3 h-8 w-full accent-forest-700" />
+      </div>
+    ))}
+  </div>
+  <div class="slab slab-forest p-8 text-center" aria-live="polite">
+    <p>Work you could be losing each month</p>
+    <p class="my-2 font-serif text-6xl font-bold tracking-tight tabular-nums text-sand" data-total>$1,350</p>
+    <p class="text-sm">An estimate from your own numbers, not a promise.</p>
+  </div>
+</div>
+
+<script>
+  import { track } from '@/lib/analytics/client';
+  const root = document.querySelector('[data-calc]');
+  if (root) {
+    const val = (id: string) => Number(root.querySelector<HTMLInputElement>(`[data-in="${id}"]`)!.value);
+    const money = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
+    const update = () => {
+      root.querySelectorAll<HTMLOutputElement>('[data-out]').forEach((o) => {
+        const n = val(o.dataset.out!);
+        o.value = o.dataset.unit === '$' ? money(n) : `${n}${o.dataset.unit}`;
+      });
+      root.querySelector('[data-total]')!.textContent = money(val('missed') * (val('book') / 100) * val('job'));
+    };
+    root.addEventListener('input', update);
+    root.addEventListener('change', () => track('cta_click', { ctaId: 'calculator-use', page: location.pathname }), { once: true });
+    update();
+  }
+</script>

@@ -2,6 +2,7 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
+import { SITE } from '../config/site';
 
 interface Props {
   title: string;
@@ -10,8 +11,9 @@ interface Props {
   noindex?: boolean;
 }
 
-const { title, description = 'AI consulting for businesses that take AI seriously. We build custom AI automation systems, AI-enhanced websites, and workflow optimization.', canonical, noindex = false } = Astro.props;
+const { title, description = 'LeTrain AI sets up and runs instant replies, follow-up and booking for local service businesses.', canonical, noindex = false } = Astro.props;
 const siteUrl = 'https://letrainai.com';
+const showSticky = /^\/($|services|how-it-works|trust|faq)/.test(Astro.url.pathname);
 const canonicalUrl = canonical ?? new URL(Astro.url.pathname.replace(/(.+)\/$/, '$1'), siteUrl).href;
 ---
 
@@ -25,7 +27,9 @@ const canonicalUrl = canonical ?? new URL(Astro.url.pathname.replace(/(.+)\/$/, 
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonicalUrl} />
     <meta name="generator" content={Astro.generator} />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <meta name="theme-color" content="#1f3d34" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
@@ -34,7 +38,7 @@ const canonicalUrl = canonical ?? new URL(Astro.url.pathname.replace(/(.+)\/$/, 
     <meta property="og:image" content={`${siteUrl}/og-default.png`} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="LeTrainAI — custom AI systems for repetitive work" />
+    <meta property="og:image:alt" content="LeTrain AI — every lead answered" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={`${siteUrl}/og-default.png`} />
     <meta name="twitter:title" content={title} />
@@ -55,12 +59,26 @@ const canonicalUrl = canonical ?? new URL(Astro.url.pathname.replace(/(.+)\/$/, 
     })} />
   </head>
   <body>
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[-100] focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-canvas">Skip to main content</a>
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-canvas">Skip to main content</a>
     <Header />
-    <main id="main-content">
+    <main id="main-content" class="overflow-x-clip">
       <slot />
     </main>
     <Footer />
+    {showSticky && (
+      <div class="fixed inset-x-0 bottom-0 z-40 bg-canvas/95 px-4 py-3 shadow-lift md:hidden print:hidden" data-sticky hidden>
+        <a href={SITE.cta.href} data-cta="sticky-test" class="btn w-full">{SITE.cta.label}</a>
+      </div>
+    )}
+    <script>
+      // Show the phone CTA only once the first screen's own button is gone.
+      const bar = document.querySelector<HTMLElement>('[data-sticky]');
+      if (bar) {
+        const onScroll = () => { bar.hidden = window.scrollY < window.innerHeight * 0.8; };
+        addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      }
+    </script>
     <script>
       // Public analytics (Phase 6): landing_view on every page load +
       // delegated cta_click for any [data-cta] element. Fire-and-forget.

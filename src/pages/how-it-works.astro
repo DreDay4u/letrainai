@@ -1,0 +1,38 @@
+---
+export const prerender = true;
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ThreadDemo from '../components/ThreadDemo.astro';
+import ClosingCta from '../components/ClosingCta.astro';
+
+const steps = [
+  { title: 'We test how you respond today', we: 'Call and message the way a customer would, and write down what happens.', you: 'Say yes to the test.' },
+  { title: 'We set it up on your number', we: 'Connect replies, follow-up and booking to what you already use.', you: 'Keep your number. Learn no new software.' },
+  { title: 'You approve every message', we: 'Write the messages for your trade.', you: 'Read, change and approve them.' },
+  { title: 'We check it monthly', we: 'Test your lead line again and send you the numbers.', you: 'Judge it on replies and bookings.' },
+];
+---
+
+<BaseLayout title="How it works — LeTrain AI" description="Test, set up, approve, check: how LeTrain AI sets up and runs your replies and follow-up.">
+  <section class="wrap grid items-center gap-12 pt-12 pb-16 sm:pt-20 lg:grid-cols-[1.2fr_1fr]">
+    <div>
+      <h1 class="text-hero font-extrabold">You do the work. We catch the calls.</h1>
+      <p class="mt-6 max-w-lg text-xl">Four steps, and you approve what goes out before anything is sent.</p>
+    </div>
+    <ThreadDemo />
+  </section>
+  <section class="bg-surface py-16 sm:py-24">
+    <ol class="wrap max-w-4xl! space-y-6">
+      {steps.map((s, i) => (
+        <li class="slab grid gap-5 p-6 sm:grid-cols-[4rem_1fr] sm:p-9">
+          <span class="flex size-14 items-center justify-center rounded-full bg-sand font-serif text-2xl font-bold text-ink shadow-card" aria-hidden="true">{i + 1}</span>
+          <div>
+            <h2 class="text-2xl font-bold">{s.title}</h2>
+            <p class="mt-3"><strong class="text-ink">We</strong>: {s.we}</p>
+            <p class="mt-1"><strong class="text-copper-700">You</strong>: {s.you}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <ClosingCta />
+</BaseLayout>

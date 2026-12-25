@@ -2,6 +2,7 @@ import { defineAction, ActionError } from "astro:actions";
 import { z } from "astro/zod";
 
 import {
+  CONTACT_FAILED_MESSAGE,
   CONTACT_RATE_LIMIT_MESSAGE,
   CONTACT_SUCCESS_MESSAGE,
   isRateLimited,
@@ -16,8 +17,8 @@ import { getClientIp } from "@/lib/client-ip";
  *
  * `contact` is a thin wrapper around src/lib/contact.ts (framework-free
  * logic, unit-testable). Legacy route semantics preserved: rate limit ->
- * validate -> best-effort persist -> best-effort analytics. The DB write
- * never breaks the user response; the user never sees a stack trace.
+ * validate -> persist (failure is reported) -> best-effort analytics.
+ * The user never sees a stack trace.
  *
  * Turnstile: DEFERRED (locked decision — limiter labeled TRANSITIONAL).
  */
@@ -43,8 +44,15 @@ export const server = {
         });
       }
 
-      // Best-effort persistence: never loses the submission.
-      await persistContactLead(validation.lead);
+      // A lead we did not store is a lead we lost, and nothing else records
+      // it. Say so, so the visitor can email instead of waiting on us.
+      const { insertedId } = await persistContactLead(validation.lead);
+      if (!insertedId) {
+        throw new ActionError({
+          code: "INTERNAL_SERVER_ERROR",
+          message: CONTACT_FAILED_MESSAGE,
+        });
+      }
 
       // Best-effort analytics (fire-and-forget).
       void trackEvent("contact_submit", null, null, null);

@@ -1,0 +1,30 @@
+---
+export const prerender = true;
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ClosingCta from '../../components/ClosingCta.astro';
+import { getServices } from '../../lib/services';
+
+const services = await getServices();
+---
+
+<BaseLayout title="Services — LeTrain AI" description="Instant replies to missed calls, review requests and customer follow-up, set up and run for local service businesses.">
+  <section class="wrap pt-14 pb-4 sm:pt-20">
+    <h1 class="max-w-3xl text-hero font-extrabold">Start with the one that’s costing you most.</h1>
+    <p class="mt-6 max-w-xl text-lg">Each service is set up and run for you, with a plain report of what it did.</p>
+    <div class="mt-14 space-y-6">
+      {services.map((s) => (
+        <a href={`/services/${s.id}`} class="slab grid items-center gap-6 p-6 transition-[translate,box-shadow] duration-300 ease-premium hover:-translate-y-1 hover:shadow-lift sm:grid-cols-[12rem_1fr] sm:p-10">
+          <img src={`/art/${s.data.art}.webp`} alt="" width="520" height="520" class="mx-auto w-40 sm:w-full" />
+          <div>
+            <h2 class="text-3xl font-bold">{s.data.name}</h2>
+            <p class="mt-3 max-w-xl text-lg">{s.data.problem}</p>
+            <p class="mt-2 max-w-xl text-lg font-semibold text-ink">{s.data.outcome}</p>
+            {s.data.price && <p class="mt-3 font-semibold text-copper-700">{s.data.price}</p>}
+            <span class="link mt-4 inline-block">See what’s included</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+  <ClosingCta />
+</BaseLayout>
