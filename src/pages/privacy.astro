@@ -8,22 +8,22 @@ import BaseLayout from '../layouts/BaseLayout.astro';
  *
  * Plain-language summary of what this site actually collects (assessment
  * answers, optional email, contact-form details, non-PII analytics,
- * Stripe-handled payments) and what it never does (no data selling, no
- * tracking cookies, no third-party ad trackers). Flagged for legal review
+ * Google Tag Manager, Stripe-handled payments) and what it never does (no data selling, no
+ * ad pixels). Flagged for legal review
  * before final sign-off.
  */
 ---
 
 <BaseLayout
   title="Privacy Policy — LeTrainAI"
-  description="What LeTrainAI collects, why, and what we never do: no data selling, no tracking cookies, no ad trackers. Request deletion any time."
+  description="What LeTrainAI collects, why, and what we never do: no data selling, no ad pixels. Request deletion any time."
 >
   <main class="bg-canvas text-body">
     <div class="px-6 py-16 sm:py-24 pt-32 pb-24">
       <div class="mx-auto w-full max-w-2xl">
         <p class="font-mono text-xs uppercase tracking-[0.2em] text-muted mb-4">Legal</p>
         <h1 class="font-serif text-4xl sm:text-5xl text-ink leading-[1.05] mb-10">Privacy Policy</h1>
-        <p class="text-sm text-muted mb-10">Last updated: September 25, 2026</p>
+        <p class="text-sm text-muted mb-10">Last updated: December 29, 2026</p>
 
         <div class="space-y-10 text-body leading-relaxed">
           <section>
@@ -38,10 +38,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </section>
 
           <section>
+            <h2 class="font-serif text-2xl text-ink mb-4">Google Tag Manager</h2>
+            <p>We use Google Tag Manager to load website measurement tools. Google receives technical details such as your IP address, browser, and the pages you visit, and tools loaded this way may set cookies. It is not loaded on your private report page.</p>
+          </section>
+
+          <section>
             <h2 class="font-serif text-2xl text-ink mb-4">What we never do</h2>
             <ul class="space-y-3">
               <li>We don't sell, rent, or share your personal information with anyone.</li>
-              <li>We don't use tracking cookies, ad pixels, or third-party analytics trackers.</li>
+              <li>We don't use ad pixels.</li>
               <li>We don't send marketing email you didn't ask for.</li>
             </ul>
           </section>
